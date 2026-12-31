@@ -243,7 +243,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 		_body_shell(root, "Main_body", 0.0, length - 0.25, width, body_bottom, body_top, body_mat)
 		_box(root, "Roof", Vector3(0, roof_y, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
 	var front_windscreen := _box(root, "Front_windscreen", Vector3(0, body_center + 0.60, -half + 0.08), Vector3(width - 0.48, minf(1.02, body_height * 0.46), 0.055), glass_mat)
-	front_windscreen.rotation.x = deg_to_rad(8.0)
+	front_windscreen.rotation.x = deg_to_rad(11.0)
 	_box(root, "Rear_window", Vector3(0, body_center + 0.43, half - 0.08), Vector3(width - 0.62, minf(0.85, body_height * 0.38), 0.055), glass_mat)
 	_box(root, "Front_destination_display", Vector3(0, height - 0.18, -half + 0.035), Vector3(1.42, 0.22, 0.045), trim_mat)
 	_box(root, "Front_bumper", Vector3(0, 0.78, -half - 0.02), Vector3(width, 0.28, 0.18), lower_mat)
@@ -255,6 +255,10 @@ static func create_bus(record: Dictionary) -> Node3D:
 	# Window bays on both sides.
 	var window_count := maxi(3, int(length / 1.35))
 	for side in [-1.0, 1.0]:
+		# Dark continuous glazing band and Baku operator paint.
+		_box(root, "Side_Glazing_Band", Vector3(side * (width * 0.5 + 0.018), body_center + 0.55, 0), Vector3(0.045, 1.10, length - 1.15), trim_mat)
+		if id.contains("bmc"):
+			_box(root, "BMC_Red_Lower_Livery", Vector3(side * (width * 0.5 + 0.028), 1.58, 0), Vector3(0.055, 0.48, length - 1.15), _material(Color("#b51f2b"), 0.08, 0.38))
 		for i in range(window_count):
 			var z := -half + 1.0 + float(i) * ((length - 2.0) / float(maxi(1, window_count - 1)))
 			var near_door := false
@@ -266,7 +270,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 				near_door = abs(z - (-half + 1.45)) < 0.78 or abs(z + 3.1) < 0.78 or abs(z - 3.1) < 0.78 or abs(z - (half - 1.45)) < 0.78
 			if near_door or (bool(p.articulated) and abs(z) < 0.65):
 				continue
-			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.012), body_center + 0.55, z), Vector3(0.045, minf(0.94, body_height * 0.42), 0.92), glass_mat)
+			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.052), body_center + 0.55, z), Vector3(0.035, minf(0.94, body_height * 0.42), 0.92), glass_mat)
 		_box(root, "Side_skirt", Vector3(side * (width * 0.5 + 0.015), 1.36, 0), Vector3(0.045, 0.28, length - 0.45), lower_mat)
 
 	# Door modules: two on short B10/Neocity types, three on 12 m, four on articulated types.
