@@ -131,7 +131,8 @@ static func create_bus(record: Dictionary) -> Node3D:
 	else:
 		_box(root, "Main_body", Vector3(0, 2.12, 0), Vector3(width, 2.35, length - 0.25), body_mat)
 		_box(root, "Roof", Vector3(0, 3.34, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
-	_box(root, "Front_windscreen", Vector3(0, 2.72, -half + 0.08), Vector3(width - 0.48, 1.02, 0.055), glass_mat)
+	var front_windscreen := _box(root, "Front_windscreen", Vector3(0, 2.72, -half + 0.08), Vector3(width - 0.48, 1.02, 0.055), glass_mat)
+	front_windscreen.rotation.x = deg_to_rad(8.0)
 	_box(root, "Rear_window", Vector3(0, 2.55, half - 0.08), Vector3(width - 0.62, 0.85, 0.055), glass_mat)
 	_box(root, "Front_destination_display", Vector3(0, 3.27, -half + 0.035), Vector3(1.42, 0.22, 0.045), trim_mat)
 	_box(root, "Front_bumper", Vector3(0, 0.78, -half - 0.02), Vector3(width, 0.28, 0.18), lower_mat)
@@ -145,7 +146,14 @@ static func create_bus(record: Dictionary) -> Node3D:
 	for side in [-1.0, 1.0]:
 		for i in range(window_count):
 			var z := -half + 1.0 + float(i) * ((length - 2.0) / float(maxi(1, window_count - 1)))
-			if bool(p.articulated) and abs(z) < 0.65:
+			var near_door := false
+			if int(p.doors) == 2:
+				near_door = abs(z - (-half + 1.55)) < 0.82 or abs(z - (half - 1.55)) < 0.82
+			elif int(p.doors) == 3:
+				near_door = abs(z - (-half + 1.55)) < 0.82 or abs(z) < 0.82 or abs(z - (half - 1.55)) < 0.82
+			else:
+				near_door = abs(z - (-half + 1.45)) < 0.78 or abs(z + 3.1) < 0.78 or abs(z - 3.1) < 0.78 or abs(z - (half - 1.45)) < 0.78
+			if near_door or (bool(p.articulated) and abs(z) < 0.65):
 				continue
 			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.012), 2.67, z), Vector3(0.045, 0.94, 0.92), glass_mat)
 		_box(root, "Side_skirt", Vector3(side * (width * 0.5 + 0.015), 1.36, 0), Vector3(0.045, 0.28, length - 0.45), lower_mat)
