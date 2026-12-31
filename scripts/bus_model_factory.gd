@@ -220,6 +220,8 @@ static func create_bus(record: Dictionary) -> Node3D:
 	var height: float = float(p.height)
 	var half := length * 0.5
 	var body_mat := _material(p.brand_color, 0.10, 0.34)
+	# Keep the generated shell visible from either side while its normals are refined.
+	body_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var lower_mat := _material(LOWER_COLOR)
 	var glass_mat := _material(GLASS_COLOR, 0.32, 0.16)
 	var trim_mat := _material(TRIM_COLOR)
