@@ -126,7 +126,7 @@ func build_world() -> void:
 func build_bus() -> void:
 	bus = CharacterBody3D.new()
 	bus.name = "PlayerBus"
-	bus.position = Vector3(0, 0.35, 28)
+	bus.position = Vector3(-3.2, -0.29, 28)
 	bus.rotation.y = PI
 	add_child(bus)
 	var col := CollisionShape3D.new()
@@ -134,7 +134,7 @@ func build_bus() -> void:
 	shape.size = Vector3(BUS_WIDTH, 3.2, DEFAULT_BUS_LENGTH)
 	col.name = "BusCollision"
 	col.shape = shape
-	col.position.y = 1.6
+	col.position.y = 1.75
 	bus.add_child(col)
 	bus_model = Node3D.new()
 	bus_model.name = "SelectedBusModel"
