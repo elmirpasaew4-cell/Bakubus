@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated_at": "2026-12-31",
   "title": "Baku bus fleet identity registry",
-  "scope": "Partial public-source seed. Not a complete official fleet register.",
+  "scope": "Partial public-source seed. Includes public fleet number/registration plate pairs where listed; not an official complete fleet register.",
   "number_types": {
     "fleet_number": "Operator-assigned onboard/fleet identifier displayed on the vehicle.",
     "registration_plate": "Road registration plate; separate from fleet number.",
@@ -36,7 +36,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 069"
     },
     {
       "fleet_number": "15-120",
@@ -45,7 +46,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 120"
     },
     {
       "fleet_number": "15-133",
@@ -54,7 +56,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 133"
     },
     {
       "fleet_number": "15-147",
@@ -63,7 +66,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 147"
     },
     {
       "fleet_number": "15-502",
@@ -72,7 +76,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 502"
     },
     {
       "fleet_number": "15-524",
@@ -81,7 +86,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 524"
     },
     {
       "fleet_number": "15-580",
@@ -90,7 +96,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 580"
     },
     {
       "fleet_number": "15-612",
@@ -99,7 +106,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 612"
     },
     {
       "fleet_number": "15-667",
@@ -108,7 +116,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 667"
     },
     {
       "fleet_number": "15-670",
@@ -117,7 +126,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 670"
     },
     {
       "fleet_number": "15-675",
@@ -126,7 +136,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 675"
     },
     {
       "fleet_number": "15-710",
@@ -135,7 +146,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "15 710"
     },
     {
       "fleet_number": "67-011",
@@ -144,7 +156,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 011"
     },
     {
       "fleet_number": "67-016",
@@ -153,7 +166,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 016"
     },
     {
       "fleet_number": "67-066",
@@ -162,7 +176,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 066"
     },
     {
       "fleet_number": "67-124",
@@ -171,7 +186,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 124"
     },
     {
       "fleet_number": "67-283",
@@ -180,7 +196,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 283"
     },
     {
       "fleet_number": "67-416",
@@ -189,7 +206,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 416"
     },
     {
       "fleet_number": "67-425",
@@ -198,7 +216,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 425"
     },
     {
       "fleet_number": "67-441",
@@ -207,7 +226,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 441"
     },
     {
       "fleet_number": "67-446",
@@ -216,7 +236,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 446"
     },
     {
       "fleet_number": "67-460",
@@ -225,7 +246,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 460"
     },
     {
       "fleet_number": "67-475",
@@ -234,7 +256,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 475"
     },
     {
       "fleet_number": "67-478",
@@ -243,7 +266,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 478"
     },
     {
       "fleet_number": "67-491",
@@ -252,7 +276,8 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 491"
     },
     {
       "fleet_number": "67-500",
@@ -261,7 +286,184 @@
       "operator": "BakuBus",
       "source": "Phototrans BakuBus fleet listing",
       "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
-      "confidence": "public_fleet_listing"
+      "confidence": "public_fleet_listing",
+      "display_number": "67 500"
+    },
+    {
+      "fleet_number": "15-029",
+      "display_number": "15 029",
+      "registration_plate": "99-JH-057",
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "15-045",
+      "display_number": "15 045",
+      "registration_plate": "99-JH-068",
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "15-218",
+      "display_number": "15 218",
+      "registration_plate": "99-JX-107",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "15-335",
+      "display_number": "15 335",
+      "registration_plate": "99-JX-322",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10308",
+      "display_number": "10308",
+      "registration_plate": "99-JK-289",
+      "model": "Otokar Kent C CNG 12",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10316",
+      "display_number": "10316",
+      "registration_plate": "99-JO-959",
+      "model": "Otokar Kent C CNG 12",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10321",
+      "display_number": "10321",
+      "registration_plate": "99-JE-101",
+      "model": "Otokar Kent C CNG 12",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10333",
+      "display_number": "10333",
+      "registration_plate": "99-JP-013",
+      "model": "Otokar Kent C CNG 12",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10440",
+      "display_number": "10440",
+      "registration_plate": "99-JX-176",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10451",
+      "display_number": "10451",
+      "registration_plate": "99-JH-979",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10459",
+      "display_number": "10459",
+      "registration_plate": "99-JX-282",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10466",
+      "display_number": "10466",
+      "registration_plate": "99-JH-983",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10467",
+      "display_number": "10467",
+      "registration_plate": "99-JH-949",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10481",
+      "display_number": "10481",
+      "registration_plate": "99-JX-219",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10491",
+      "display_number": "10491",
+      "registration_plate": "99-JX-266",
+      "model": "IVECO Urbanway 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10502",
+      "display_number": "10502",
+      "registration_plate": "99-JH-223",
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Fotobus BakuBus fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/25267?serv=0",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
     }
   ],
   "validator_catalog": [
@@ -273,10 +475,11 @@
     }
   ],
   "known_gaps": [
-    "This is not the complete Baku fleet or an official AYNA register.",
-    "Registration plates are deliberately blank unless individually verified.",
-    "Depot ownership/assignment for each fleet number requires independent confirmation.",
-    "The user's examples 67 227, 15 200 and the 10… Xaliq Faiqoğlu series are not yet independently verified."
+    "Not the complete Baku fleet or an official AYNA register.",
+    "Fleet catalogues are community-maintained; records may be historical, renumbered, transferred or inactive.",
+    "The official AZCON release dated 5 March 2026 confirms 150 locally produced BYD electric buses delivered to BakuBus, but a complete public per-vehicle number/plate list for those 150 was not found.",
+    "Depot assignment for each individual vehicle requires independent confirmation.",
+    "The user's examples 67 227 and 15 200 remain unverified against an authoritative per-vehicle register."
   ],
   "sources": [
     {
@@ -294,6 +497,14 @@
     {
       "name": "Xaliq Faiqoğlu company profile",
       "url": "https://safa.az/xaliq"
+    },
+    {
+      "name": "Fotobus BakuBus detailed fleet list",
+      "url": "https://fotobus.msk.ru/depot/25267?serv=0"
+    },
+    {
+      "name": "AZCON official 150 BYD electric bus depot announcement (5 March 2026)",
+      "url": "https://azcon.gov.az/en/press-release/a-new-bus-park-belonging-to-bakubus-llc-has-been-commissioned-64"
     }
   ]
 }
