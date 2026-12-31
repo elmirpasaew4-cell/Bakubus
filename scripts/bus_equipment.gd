@@ -128,7 +128,7 @@ func _build_validator() -> void:
 func _build_second_validator() -> void:
 	second_validator = Node3D.new()
 	second_validator.name = "Validator_M2_SecondUnit"
-	second_validator.position = Vector3(-0.72, 1.45, -0.8)
+	second_validator.position = Vector3(-0.72, 1.45, 1.2)
 	add_child(second_validator)
 	var housing := MeshInstance3D.new()
 	var body := BoxMesh.new()
@@ -162,7 +162,7 @@ func _build_second_validator() -> void:
 
 func _sync_second_validator() -> void:
 	if is_instance_valid(second_validator):
-		second_validator.visible = route_code == "M2"
+		second_validator.visible = route_code == "M1" or route_code == "M2"
 
 func _set_validator_state(message: String, color: Color) -> void:
 	if validator_label == null:
@@ -170,5 +170,5 @@ func _set_validator_state(message: String, color: Color) -> void:
 	validator_label.text = message
 	validator_material.albedo_color = color
 	validator_material.emission = color * 1.4
-	if is_instance_valid(second_validator_label) and route_code == "M2":
+	if is_instance_valid(second_validator_label) and (route_code == "M1" or route_code == "M2"):
 		second_validator_label.text = message
