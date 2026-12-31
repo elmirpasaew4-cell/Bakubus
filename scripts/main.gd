@@ -205,7 +205,8 @@ func _update_model_label() -> void:
 	var capacity_text := "unknown" if capacity_value == null else str(capacity_value)
 	var operators = record.get("operator_context", [])
 	var operator_text := ", ".join(operators) if operators is Array else str(operators)
-	fleet_label.text = "%s\nLength: %s | Fuel: %s\nCapacity: %s | Status: %s\n%s" % [str(record.get("name", "Unknown")), length_text, fuel, capacity_text, status, operator_text]
+	fleet_label.text = "%s\nLength: %s | Fuel: %s\nCapacity: %s | Status: %s\n3D: PROCEDURAL PREVIEW | %s" % [str(record.get("name", "Unknown")), length_text, fuel, capacity_text, status, operator_text]
+	_rebuild_bus_model(record)
 
 func cycle_fleet_record() -> void:
 	if fleet_records.is_empty():
