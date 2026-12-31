@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated_at": "2026-12-31",
   "operator": "Xaliq Faiqoğlu",
-  "scope": "Partial public-source seed; Fotobus currently reports 86 active entries in its statistics, not a guaranteed official current fleet count.",
+  "scope": "Partial public-source seed. Fotobus page shows 80 records in its current listing snapshot; this file is not the complete 80-record register.",
   "garage_prefix": {
     "prefix": "10",
     "status": "user_reported_and_partially_consistent",
@@ -332,6 +332,83 @@
       "source": "Fotobus Xaliq Faiqoğlu fleet listing",
       "source_url": "https://fotobus.msk.ru/depot/26149/nophotos",
       "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "10007",
+      "display_number": "10007",
+      "registration_plate": "99-JM-351",
+      "model": "Anadolu Isuzu Citiport 12",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10033",
+      "display_number": "10033",
+      "registration_plate": "10-TH-340",
+      "model": "Anadolu Isuzu Citibus (Yeni)",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10042",
+      "display_number": "10042",
+      "registration_plate": "99-JM-350",
+      "model": "Anadolu Isuzu Citiport 12",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10044",
+      "display_number": "10044",
+      "registration_plate": "99-JM-354",
+      "model": "Anadolu Isuzu Citiport 12",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10075",
+      "display_number": "10075",
+      "registration_plate": "10-TH-239",
+      "model": "Daewoo New BS090",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10220",
+      "display_number": "10220",
+      "registration_plate": "99-JS-747",
+      "model": "Anadolu Isuzu Citiport 12",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
+    },
+    {
+      "fleet_number": "10221",
+      "display_number": "10221",
+      "registration_plate": "99-JS-757",
+      "model": "Anadolu Isuzu Citiport 12",
+      "operator": "Xaliq Faiqoğlu",
+      "source": "Fotobus Xaliq Faiqoğlu fleet listing",
+      "source_url": "https://fotobus.msk.ru/depot/26149",
+      "confidence": "community_fleet_listing",
+      "status": "not_independently_confirmed_current"
     }
   ],
   "sources": [
@@ -350,6 +427,10 @@
     {
       "name": "Company profile",
       "url": "https://safa.az/xaliq"
+    },
+    {
+      "name": "Fotobus Xaliq Faiqoğlu listing",
+      "url": "https://fotobus.msk.ru/depot/26149"
     }
   ],
   "caveats": [
