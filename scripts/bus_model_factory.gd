@@ -78,21 +78,62 @@ static func _profile(record: Dictionary) -> Dictionary:
 	var name := str(record.get("name", "City bus"))
 	var articulated := id.contains("b18") or (id.contains("procity") and id.contains("18")) or id.contains("kent_c_1875")
 	var length := 12.0
+	var width := 2.55
+	var height := 3.30
+	var wheelbase := 5.90
+	var front_overhang := 2.70
+	var rear_overhang := 3.60
 	var doors := 3
 	if id.contains("neocity"):
-		length = 9.0
+		length = 9.10
+		width = 2.45
+		height = 3.495
+		wheelbase = 4.535
+		front_overhang = 2.04
+		rear_overhang = 2.525
 		doors = 2
-	elif id.contains("b10") or id.contains("bs090") or id.contains("citibus") or id.contains("zk6890"):
-		length = 10.5
+	elif id.contains("b10"):
+		length = 10.50
+		width = 2.55
+		height = 3.27
+		wheelbase = 5.80
+		front_overhang = 2.60
+		rear_overhang = 2.10
 		doors = 2
-	elif id.contains("b12") or id.contains("k9u") or id.contains("citiport") or id.contains("urbanway") or id.contains("procity") or id.contains("xml6125") or id.contains("kent_c_12"):
+	elif id.contains("bs090") or id.contains("citibus") or id.contains("zk6890"):
+		length = 10.50
+		doors = 2
+	elif id.contains("procity") and id.contains("18"):
+		length = 18.10
+		width = 2.55
+		height = 3.45
+		wheelbase = 5.85
+		front_overhang = 2.84
+		rear_overhang = 3.40
+		doors = 4
+		articulated = true
+	elif id.contains("procity"):
+		length = 12.09
+		width = 2.55
+		height = 3.10
+		wheelbase = 5.85
+		front_overhang = 2.84
+		rear_overhang = 3.40
+		doors = 3
+	elif id.contains("b18"):
+		length = 18.0
+		width = 2.55
+		doors = 4
+		articulated = true
+	elif id.contains("b12") or id.contains("k9u") or id.contains("citiport") or id.contains("urbanway") or id.contains("xml6125") or id.contains("kent_c_12"):
 		length = 12.0
 		doors = 3
-	if articulated:
-		length = 18.0
-		doors = 4
 	if record.has("length_m") and (record.get("length_m") is int or record.get("length_m") is float):
 		length = float(record.get("length_m"))
+	if record.has("width_m") and (record.get("width_m") is int or record.get("width_m") is float):
+		width = float(record.get("width_m"))
+	if record.has("height_m") and (record.get("height_m") is int or record.get("height_m") is float):
+		height = float(record.get("height_m"))
 	if record.has("doors") and record.get("doors") is int:
 		doors = int(record.get("doors"))
 	if record.has("articulated") and record.get("articulated") is bool:
@@ -104,14 +145,15 @@ static func _profile(record: Dictionary) -> Dictionary:
 		brand_color = Color("#e5e8eb")
 	if id.contains("bmc"):
 		brand_color = Color("#e7e9e8")
-	return {"id": id, "name": name, "length": length, "doors": doors, "articulated": articulated, "electric": electric, "brand_color": brand_color}
+	return {"id": id, "name": name, "length": length, "width": width, "height": height, "wheelbase": wheelbase, "front_overhang": front_overhang, "rear_overhang": rear_overhang, "doors": doors, "articulated": articulated, "electric": electric, "brand_color": brand_color}
 
 static func create_bus(record: Dictionary) -> Node3D:
 	var p := _profile(record)
 	var root := Node3D.new()
 	root.name = "Bus3D_" + str(p.id)
 	var length: float = p.length
-	var width := 2.55
+	var width: float = float(p.width)
+	var height: float = float(p.height)
 	var half := length * 0.5
 	var body_mat := _material(p.brand_color)
 	var lower_mat := _material(LOWER_COLOR)
@@ -123,18 +165,23 @@ static func create_bus(record: Dictionary) -> Node3D:
 
 	# Main low-floor chassis and body silhouette.
 	_box(root, "Lower_chassis", Vector3(0, 0.92, 0), Vector3(width, 0.72, length - 0.35), lower_mat)
+	var body_bottom := 0.945
+	var body_top := height - 0.15
+	var body_center := (body_bottom + body_top) * 0.5
+	var body_height := body_top - body_bottom
+	var roof_y := height - 0.06
 	if bool(p.articulated):
-		_box(root, "Front_body_section", Vector3(0, 2.12, -length * 0.255), Vector3(width, 2.35, length * 0.47), body_mat)
-		_box(root, "Rear_body_section", Vector3(0, 2.12, length * 0.255), Vector3(width, 2.35, length * 0.47), body_mat)
-		_box(root, "Front_roof_section", Vector3(0, 3.34, -length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
-		_box(root, "Rear_roof_section", Vector3(0, 3.34, length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
+		_box(root, "Front_body_section", Vector3(0, body_center, -length * 0.255), Vector3(width, body_height, length * 0.47), body_mat)
+		_box(root, "Rear_body_section", Vector3(0, body_center, length * 0.255), Vector3(width, body_height, length * 0.47), body_mat)
+		_box(root, "Front_roof_section", Vector3(0, roof_y, -length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
+		_box(root, "Rear_roof_section", Vector3(0, roof_y, length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
 	else:
-		_box(root, "Main_body", Vector3(0, 2.12, 0), Vector3(width, 2.35, length - 0.25), body_mat)
-		_box(root, "Roof", Vector3(0, 3.34, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
-	var front_windscreen := _box(root, "Front_windscreen", Vector3(0, 2.72, -half + 0.08), Vector3(width - 0.48, 1.02, 0.055), glass_mat)
+		_box(root, "Main_body", Vector3(0, body_center, 0), Vector3(width, body_height, length - 0.25), body_mat)
+		_box(root, "Roof", Vector3(0, roof_y, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
+	var front_windscreen := _box(root, "Front_windscreen", Vector3(0, body_center + 0.60, -half + 0.08), Vector3(width - 0.48, minf(1.02, body_height * 0.46), 0.055), glass_mat)
 	front_windscreen.rotation.x = deg_to_rad(8.0)
-	_box(root, "Rear_window", Vector3(0, 2.55, half - 0.08), Vector3(width - 0.62, 0.85, 0.055), glass_mat)
-	_box(root, "Front_destination_display", Vector3(0, 3.27, -half + 0.035), Vector3(1.42, 0.22, 0.045), trim_mat)
+	_box(root, "Rear_window", Vector3(0, body_center + 0.43, half - 0.08), Vector3(width - 0.62, minf(0.85, body_height * 0.38), 0.055), glass_mat)
+	_box(root, "Front_destination_display", Vector3(0, height - 0.18, -half + 0.035), Vector3(1.42, 0.22, 0.045), trim_mat)
 	_box(root, "Front_bumper", Vector3(0, 0.78, -half - 0.02), Vector3(width, 0.28, 0.18), lower_mat)
 	_box(root, "Rear_bumper", Vector3(0, 0.78, half + 0.02), Vector3(width, 0.28, 0.18), lower_mat)
 	for x in [-0.82, 0.82]:
@@ -155,7 +202,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 				near_door = abs(z - (-half + 1.45)) < 0.78 or abs(z + 3.1) < 0.78 or abs(z - 3.1) < 0.78 or abs(z - (half - 1.45)) < 0.78
 			if near_door or (bool(p.articulated) and abs(z) < 0.65):
 				continue
-			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.012), 2.67, z), Vector3(0.045, 0.94, 0.92), glass_mat)
+			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.012), body_center + 0.55, z), Vector3(0.045, minf(0.94, body_height * 0.42), 0.92), glass_mat)
 		_box(root, "Side_skirt", Vector3(side * (width * 0.5 + 0.015), 1.36, 0), Vector3(0.045, 0.28, length - 0.45), lower_mat)
 
 	# Door modules: two on short B10/Neocity types, three on 12 m, four on articulated types.
@@ -169,15 +216,24 @@ static func create_bus(record: Dictionary) -> Node3D:
 	for side in [1.0]:
 		for i in range(door_z.size()):
 			var z: float = door_z[i]
-			_box(root, "Door_frame_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.045), 2.08, z), Vector3(0.07, 2.05, 0.88), trim_mat)
-			_box(root, "Door_glass_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), 2.53, z), Vector3(0.035, 0.94, 0.72), glass_mat)
-			_box(root, "Door_lower_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), 1.72, z), Vector3(0.035, 0.52, 0.72), body_mat)
+			_box(root, "Door_frame_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.045), body_center - 0.04, z), Vector3(0.07, 2.05, 0.88), trim_mat)
+			_box(root, "Door_glass_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), body_center + 0.41, z), Vector3(0.035, 0.94, 0.72), glass_mat)
+			_box(root, "Door_lower_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), body_center - 0.40, z), Vector3(0.035, 0.52, 0.72), body_mat)
 			_add_door_marking(root, side, z, width, i == 0)
 
 	# Wheels, hubs and wheel arches are placed by axle position.
-	var axle_positions: Array[float] = [-half + 1.65, half - 1.65]
+	var axle_positions: Array[float] = []
 	if bool(p.articulated):
-		axle_positions = [-half + 1.7, -3.7, 3.7, half - 1.7]
+		if id.contains("procity") and id.contains("18"):
+			var front_axle := -half + float(p.front_overhang)
+			axle_positions = [front_axle, front_axle + 5.85, front_axle + 11.86]
+		else:
+			axle_positions = [-float(p.wheelbase) * 0.5, 0.0, float(p.wheelbase) * 0.5]
+	else:
+		if id.contains("neocity") or id.contains("procity"):
+			axle_positions = [-half + float(p.front_overhang), half - float(p.rear_overhang)]
+		else:
+			axle_positions = [-float(p.wheelbase) * 0.5, float(p.wheelbase) * 0.5]
 	for z in axle_positions:
 		for side in [-1.0, 1.0]:
 			var x := side * (width * 0.5 + 0.05)
@@ -201,11 +257,11 @@ static func create_bus(record: Dictionary) -> Node3D:
 	if not bool(p.electric) and str(record.get("fuel", "")).to_lower().contains("cng"):
 		_box(root, "CNG_roof_module", Vector3(0, 3.48, 0.15), Vector3(1.35, 0.18, length * 0.42), lower_mat)
 	else:
-		_box(root, "HVAC_roof_module", Vector3(0, 3.46, 0), Vector3(1.25, 0.18, 1.5), lower_mat)
+		_box(root, "HVAC_roof_module", Vector3(0, height + 0.01, 0), Vector3(1.25, 0.18, 1.5), lower_mat)
 
 	var label := Label3D.new()
 	label.text = "3D SILHOUETTE PREVIEW\n" + str(p.name)
-	label.position = Vector3(0, 4.0, 0)
+	label.position = Vector3(0, height + 0.55, 0)
 	label.font_size = 32
 	label.modulate = Color("#ffffff")
 	root.add_child(label)
