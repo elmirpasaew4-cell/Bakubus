@@ -468,10 +468,25 @@
   ],
   "validator_catalog": [
     {
-      "type": "BakiKart cashless validator",
+      "asset_id": "bakikart_front_validator_01",
+      "type": "BakıKART passenger validator",
       "serial_number": null,
-      "status": "visual_reference_only",
-      "note": "Use a faithful in-game visual reference; no verified public per-device serial inventory found. Do not invent serial numbers."
+      "placement": "front entrance",
+      "status": "visual_approximation_pending_reference_match",
+      "real_serial_policy": "not publicly catalogued; do not invent"
+    },
+    {
+      "asset_id": "bakikart_mid_validator_m2_01",
+      "type": "BakıKART passenger validator",
+      "serial_number": null,
+      "placement": "middle entrance",
+      "route_scope": [
+        "M1",
+        "M2"
+      ],
+      "status": "visual_approximation_pending_reference_match",
+      "real_serial_policy": "not publicly catalogued; do not invent",
+      "source_url": "https://ayna.gov.az/az/news/m2-nomreli-ekspres-avtobuslara-ikinci-validator-qurasdirilib-1212"
     }
   ],
   "known_gaps": [
@@ -505,6 +520,21 @@
     {
       "name": "AZCON official 150 BYD electric bus depot announcement (5 March 2026)",
       "url": "https://azcon.gov.az/en/press-release/a-new-bus-park-belonging-to-bakubus-llc-has-been-commissioned-64"
+    },
+    {
+      "name": "AYNA official M2 second validator announcement (7 September 2026)",
+      "url": "https://ayna.gov.az/az/news/m2-nomreli-ekspres-avtobuslara-ikinci-validator-qurasdirilib-1212"
     }
-  ]
+  ],
+  "procurement_and_new_fleet": {
+    "official_batch": {
+      "operator": "BakuBus",
+      "vehicle_type": "BYD battery-electric buses",
+      "quantity": 150,
+      "announced_date": "2026-03-05",
+      "status": "officially_confirmed_batch_vehicle_level_identifiers_not_published_in_source",
+      "source_url": "https://azcon.gov.az/en/press-release/a-new-bus-park-belonging-to-bakubus-llc-has-been-commissioned-64",
+      "note": "Do not generate synthetic fleet numbers or registration plates for these 150 buses."
+    }
+  }
 }
