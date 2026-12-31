@@ -43,6 +43,61 @@ static func _cylinder(parent: Node3D, name: String, pos: Vector3, radius: float,
 	node.rotation.z = PI * 0.5
 	parent.add_child(node)
 
+static func _body_shell(parent: Node3D, name: String, center_z: float, segment_length: float, width: float, bottom: float, top: float, material: Material) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var half_segment := segment_length * 0.5
+	var z_positions := [-half_segment, -half_segment + 0.18, -half_segment + 0.55, half_segment - 0.55, half_segment - 0.18, half_segment]
+	var width_scales := [0.91, 0.97, 1.0, 1.0, 0.97, 0.91]
+	var ring_size := 8
+	for section in range(z_positions.size()):
+		var section_width: float = width * width_scales[section]
+		var points := [
+			Vector2(-section_width * 0.5 + 0.12, bottom),
+			Vector2(section_width * 0.5 - 0.12, bottom),
+			Vector2(section_width * 0.5, bottom + 0.12),
+			Vector2(section_width * 0.5, top - 0.18),
+			Vector2(section_width * 0.5 - 0.18, top),
+			Vector2(-section_width * 0.5 + 0.18, top),
+			Vector2(-section_width * 0.5, top - 0.18),
+			Vector2(-section_width * 0.5, bottom + 0.12)
+		]
+		for point in points:
+			surface.add_vertex(Vector3(point.x, point.y, center_z + float(z_positions[section])))
+	for section in range(z_positions.size() - 1):
+		for edge in range(ring_size):
+			var next_edge := (edge + 1) % ring_size
+			var a := section * ring_size + edge
+			var b := section * ring_size + next_edge
+			var c := (section + 1) * ring_size + next_edge
+			var d := (section + 1) * ring_size + edge
+			surface.add_index(a)
+			surface.add_index(b)
+			surface.add_index(c)
+			surface.add_index(a)
+			surface.add_index(c)
+			surface.add_index(d)
+	var front_center := z_positions.size() * ring_size
+	surface.add_vertex(Vector3(0, (bottom + top) * 0.5, center_z - half_segment))
+	var rear_center := front_center + 1
+	surface.add_vertex(Vector3(0, (bottom + top) * 0.5, center_z + half_segment))
+	for edge in range(ring_size):
+		var next_edge := (edge + 1) % ring_size
+		surface.add_index(front_center)
+		surface.add_index(next_edge)
+		surface.add_index(edge)
+		var rear_base := (z_positions.size() - 1) * ring_size
+		surface.add_index(rear_center)
+		surface.add_index(rear_base + edge)
+		surface.add_index(rear_base + next_edge)
+	surface.generate_normals()
+	var mesh := surface.commit()
+	var node := MeshInstance3D.new()
+	node.name = name
+	node.mesh = mesh
+	node.material_override = material
+	parent.add_child(node)
+
 static func _add_door_marking(parent: Node3D, side: float, z: float, bus_width: float, is_entry: bool) -> void:
 	var texture_path := "res://assets/stencils/entry_girish.svg" if is_entry else "res://assets/stencils/exit_cixis.svg"
 	var texture := load(texture_path) as Texture2D
@@ -180,12 +235,12 @@ static func create_bus(record: Dictionary) -> Node3D:
 	var body_height := body_top - body_bottom
 	var roof_y := height - 0.06
 	if bool(p.articulated):
-		_box(root, "Front_body_section", Vector3(0, body_center, -length * 0.255), Vector3(width, body_height, length * 0.47), body_mat)
-		_box(root, "Rear_body_section", Vector3(0, body_center, length * 0.255), Vector3(width, body_height, length * 0.47), body_mat)
+		_body_shell(root, "Front_body_section", -length * 0.255, length * 0.47, width, body_bottom, body_top, body_mat)
+		_body_shell(root, "Rear_body_section", length * 0.255, length * 0.47, width, body_bottom, body_top, body_mat)
 		_box(root, "Front_roof_section", Vector3(0, roof_y, -length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
 		_box(root, "Rear_roof_section", Vector3(0, roof_y, length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
 	else:
-		_box(root, "Main_body", Vector3(0, body_center, 0), Vector3(width, body_height, length - 0.25), body_mat)
+		_body_shell(root, "Main_body", 0.0, length - 0.25, width, body_bottom, body_top, body_mat)
 		_box(root, "Roof", Vector3(0, roof_y, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
 	var front_windscreen := _box(root, "Front_windscreen", Vector3(0, body_center + 0.60, -half + 0.08), Vector3(width - 0.48, minf(1.02, body_height * 0.46), 0.055), glass_mat)
 	front_windscreen.rotation.x = deg_to_rad(8.0)
