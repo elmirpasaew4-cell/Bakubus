@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31",
+  "title": "Baku bus 3D asset acquisition manifest",
+  "policy": "Only use assets whose exact vehicle identity and redistribution/game-use licence are verified. Never relabel a similar bus as an exact BYD/BMC/Isuzu model.",
+  "targets": [
+    {
+      "id": "byd_b12",
+      "display_name": "BYD B12",
+      "operator_context": "BakuBus",
+      "priority": "critical",
+      "status": "no_verified_redistributable_exact_mesh",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "articulated? confirm exact variant from fleet photo before modeling",
+        "accurate front fascia and lamp layout",
+        "route LED boards",
+        "Baku livery",
+        "door animations"
+      ],
+      "notes": "Do not substitute a B12D or generic BYD bus without confirming body variant."
+    },
+    {
+      "id": "byd_b18b",
+      "display_name": "BYD B18B",
+      "operator_context": "BakuBus",
+      "priority": "high",
+      "status": "no_verified_redistributable_exact_mesh",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "exact body and axle layout",
+        "route LED boards",
+        "Baku livery",
+        "door animations"
+      ]
+    },
+    {
+      "id": "byd_b10c04",
+      "display_name": "BYD B10C04",
+      "operator_context": "BakuBus",
+      "priority": "high",
+      "status": "no_verified_redistributable_exact_mesh",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "exact model-specific body details",
+        "route LED boards",
+        "Baku livery",
+        "door animations"
+      ]
+    },
+    {
+      "id": "bmc_procity",
+      "display_name": "BMC Procity 12LF CNG / Procity II",
+      "operator_context": "BakuBus and other operators",
+      "priority": "high",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "correct generation and wheelbase",
+        "CNG roof equipment where applicable",
+        "Baku livery",
+        "door animations"
+      ]
+    },
+    {
+      "id": "bmc_neocity",
+      "display_name": "BMC Neocity 9 CNG",
+      "operator_context": "BakuBus",
+      "priority": "medium",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "short-wheelbase body",
+        "CNG roof equipment",
+        "Baku livery"
+      ]
+    },
+    {
+      "id": "isuzu_citiport",
+      "display_name": "Anadolu Isuzu Citiport 12",
+      "operator_context": "Xaliq Faiqoğlu",
+      "priority": "high",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "exact body variant",
+        "operator livery",
+        "route boards",
+        "door animations"
+      ]
+    },
+    {
+      "id": "isuzu_citibus",
+      "display_name": "Anadolu Isuzu Citibus",
+      "operator_context": "Xaliq Faiqoğlu",
+      "priority": "medium",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "shorter body",
+        "operator livery",
+        "route boards"
+      ]
+    },
+    {
+      "id": "daewoo_bs090",
+      "display_name": "Daewoo New BS090",
+      "operator_context": "Xaliq Faiqoğlu and other operators",
+      "priority": "medium",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "correct generation",
+        "operator livery",
+        "route boards"
+      ]
+    },
+    {
+      "id": "iveco_urbanway",
+      "display_name": "IVECO Urbanway 12M CNG",
+      "operator_context": "BakuBus and other operators",
+      "priority": "medium",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "CNG variant",
+        "operator livery",
+        "route boards"
+      ]
+    }
+  ],
+  "rejected_or_unverified_leads": [
+    {
+      "name": "BYD Bus B12D marketplace model",
+      "url": "https://3dsky.org/3dmodels/show/byd-bus-b12d",
+      "reason": "Paid B12D listing; not evidence that it matches BakuBus B12 body variant or permits redistribution in this project."
+    },
+    {
+      "name": "Generic B12B coach marketplace model",
+      "url": "https://www.cgtrader.com/3d-models/vehicle/bus/b12b-coach-bus",
+      "reason": "Not verified as a BYD B12 city bus; not suitable as an exact replacement."
+    }
+  ],
+  "acceptance_gates": [
+    "Exact real-world model and body generation visually matched against reliable references.",
+    "Commercial or redistribution licence permits inclusion in a public game repository and packaged APK.",
+    "GLB/GLTF or FBX import tested in Godot 4.4.1 mobile Compatibility renderer.",
+    "Correct scale, wheel contact, collision, doors, windows, interior, destination displays and validator mounts.",
+    "Performance budget tested on Samsung Galaxy S25-class Android hardware."
+  ]
+}
