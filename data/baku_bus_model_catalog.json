@@ -130,7 +130,8 @@
       "wheelbase_m": 5.85,
       "front_overhang_m": 2.84,
       "rear_overhang_m": 3.4,
-      "dimensions_source": "BMC Procity 18 CNG technical specifications"
+      "dimensions_source": "BMC Procity 18 CNG technical specifications",
+      "rear_wheelbase_m": 6.01
     },
     {
       "id": "bmc_neocity_9m_cng",
