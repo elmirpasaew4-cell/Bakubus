@@ -170,7 +170,7 @@ func _update_fleet_label() -> void:
 		plate = "NOT LISTED"
 	var model := str(record.get("model", "Unknown model"))
 	var operator := str(record.get("operator", "Unknown operator"))
-	fleet_label.text = "%s | %s\\n%s\\n%s\\n3D MODEL: GENERIC PLACEHOLDER" % [fleet_no, plate, model, operator]
+	fleet_label.text = "%s | %s\n%s\n%s\n3D MODEL: GENERIC PLACEHOLDER" % [fleet_no, plate, model, operator]
 func build_camera() -> void:
 	cam = Camera3D.new()
 	cam.current = true
