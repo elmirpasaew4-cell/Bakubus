@@ -40,8 +40,7 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 	var half := length * 0.5
 	var width := 2.55
 	var electric := bool(profile.get("electric", false))
-	var body_color: Color = profile.get("brand_color", Color("#e5e8e9"))
-	var dark := mat(Color("#11191e"), 0.12, 0.3)
+		var dark := mat(Color("#11191e"), 0.12, 0.3)
 	var black_glass := mat(Color("#0b202a"), 0.22, 0.16)
 	var silver := mat(Color("#aeb9bf"), 0.72, 0.24)
 	var lamp := mat(Color("#e9f4ff"), 0.05, 0.18)
@@ -66,24 +65,44 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 	# Brand badge and model-specific front signature.
 	if id.contains("byd"):
 		box(root, "BYD_Badge_Base", Vector3(0, 1.62, front_z - 0.105), Vector3(0.42, 0.10, 0.035), silver)
-		var badge := Label3D.new()
-		badge.text = "BYD"
-		badge.font_size = 26
-		badge.pixel_size = 0.0015
-		badge.modulate = Color("#18232a")
-		badge.position = Vector3(0, 1.59, front_z - 0.13)
-		root.add_child(badge)
+		var byd_badge := Label3D.new()
+		byd_badge.text = "BYD"
+		byd_badge.font_size = 26
+		byd_badge.pixel_size = 0.0015
+		byd_badge.modulate = Color("#18232a")
+		byd_badge.position = Vector3(0, 1.59, front_z - 0.13)
+		root.add_child(byd_badge)
 	elif id.contains("bmc"):
 		box(root, "BMC_Badge", Vector3(0, 1.62, front_z - 0.11), Vector3(0.48, 0.12, 0.04), silver)
-		var badge := Label3D.new()
-		badge.text = "BMC"
-		badge.font_size = 25
-		badge.pixel_size = 0.0015
-		badge.modulate = Color("#20282d")
-		badge.position = Vector3(0, 1.59, front_z - 0.14)
-		root.add_child(badge)
+		var bmc_badge := Label3D.new()
+		bmc_badge.text = "BMC"
+		bmc_badge.font_size = 25
+		bmc_badge.pixel_size = 0.0015
+		bmc_badge.modulate = Color("#20282d")
+		bmc_badge.position = Vector3(0, 1.59, front_z - 0.14)
+		root.add_child(bmc_badge)
 	else:
 		box(root, "Front_Brand_Trim", Vector3(0, 1.62, front_z - 0.1), Vector3(0.52, 0.07, 0.035), accent)
+
+	# Model-family front signatures.
+	if id.contains("byd"):
+		if id.contains("b10"):
+			box(root, "BYD_B10_Front_Blue_Band", Vector3(0, 1.78, front_z - 0.10), Vector3(1.78, 0.075, 0.045), accent)
+			for side in [-1.0, 1.0]:
+				box(root, "BYD_B10_Corner_Lamp", Vector3(side * 1.04, 1.42, front_z - 0.12), Vector3(0.13, 0.30, 0.055), lamp)
+		elif id.contains("b12"):
+			box(root, "BYD_B12_Wide_Front_Band", Vector3(0, 1.78, front_z - 0.10), Vector3(1.92, 0.09, 0.045), accent)
+			box(root, "BYD_B12_Central_Intake", Vector3(0, 1.12, front_z - 0.12), Vector3(1.12, 0.12, 0.045), dark)
+		elif id.contains("b18"):
+			box(root, "BYD_B18_Front_Band", Vector3(0, 1.78, front_z - 0.10), Vector3(1.92, 0.09, 0.045), accent)
+			box(root, "BYD_B18_Lower_Grille", Vector3(0, 1.12, front_z - 0.12), Vector3(1.25, 0.16, 0.045), dark)
+		else:
+			box(root, "BYD_K9_Front_Blue_Band", Vector3(0, 1.78, front_z - 0.10), Vector3(1.88, 0.08, 0.045), accent)
+	elif id.contains("procity"):
+		box(root, "BMC_Procity_Squared_Grille", Vector3(0, 1.15, front_z - 0.12), Vector3(1.35, 0.22, 0.045), dark)
+		box(root, "BMC_Procity_Upper_Trim", Vector3(0, 1.80, front_z - 0.10), Vector3(1.72, 0.065, 0.04), silver)
+	elif id.contains("neocity"):
+		box(root, "BMC_Neocity_Compact_Grille", Vector3(0, 1.17, front_z - 0.12), Vector3(0.88, 0.18, 0.045), dark)
 
 	# Windscreen wiper arms, mirrors, mirror stalks and side rub rails.
 	for side in [-1.0, 1.0]:
