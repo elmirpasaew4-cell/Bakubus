@@ -270,6 +270,7 @@ func _rebuild_bus_model(record: Dictionary) -> void:
 	var recorded_length = record.get("length_m", null)
 	if recorded_length is int or recorded_length is float:
 		length = float(recorded_length)
+	current_bus_length = length
 	var collision := bus.get_node_or_null("BusCollision") as CollisionShape3D
 	if collision != null and collision.shape is BoxShape3D:
 		(collision.shape as BoxShape3D).size = Vector3(BUS_WIDTH, 3.2, length)
@@ -335,15 +336,22 @@ func update_camera(delta: float) -> void:
 	var desired: Vector3
 	var target := bus.global_position + Vector3(0, 1.75, 0)
 	if camera_mode == 0:
-		var follow_distance := maxf(10.5, current_bus_length * 0.92)
-		var follow_height := clampf(current_bus_length * 0.34, 4.6, 7.0)
-		desired = bus.global_transform * Vector3(0, follow_height, follow_distance)
-		cam.fov = 68.0
+		# Wide three-quarter view: the complete bus stays in frame.
+		desired = bus.global_transform * Vector3(-maxf(8.5, current_bus_length * 0.58), 5.2, current_bus_length * 0.82)
+		target = bus.global_position + Vector3(0, 1.85, 0)
+		cam.fov = 72.0
 	elif camera_mode == 1:
-		desired = bus.global_transform * Vector3(0, 2.45, -maxf(5.0, current_bus_length * 0.28))
-		cam.fov = 76.0
+		# Driver cockpit camera, aligned with the actual steering position.
+		desired = bus.global_transform * Vector3(-0.88, 2.28, -current_bus_length * 0.34)
+		target = bus.global_transform * Vector3(-0.88, 2.18, -current_bus_length * 0.34 - 12.0)
+		cam.fov = 82.0
+	elif camera_mode == 2:
+		desired = bus.global_transform * Vector3(maxf(8.5, current_bus_length * 0.58), 4.8, -current_bus_length * 0.62)
+		target = bus.global_position + Vector3(0, 1.8, 0)
+		cam.fov = 72.0
 	else:
-		desired = bus.global_transform * Vector3(maxf(8.5, current_bus_length * 0.48), 4.2, current_bus_length * 0.12)
+		desired = bus.global_transform * Vector3(0, 3.0, current_bus_length * 1.25)
+		target = bus.global_position + Vector3(1.0, 1.7, 0)
 		cam.fov = 68.0
 	if not camera_initialized:
 		cam.global_position = desired
@@ -415,7 +423,7 @@ func set_touch(action: String, pressed: bool) -> void:
 		"right": right_touch = pressed
 
 func cycle_camera() -> void:
-	camera_mode = (camera_mode + 1) % 3
+	camera_mode = (camera_mode + 1) % 4
 
 func toggle_doors() -> void:
 	if abs(speed) < 1.0:
