@@ -21,9 +21,12 @@ var equipment: Node3D
 var fleet_records: Array[Dictionary] = []
 var fleet_index := -1
 var fleet_label: Label
+var model_records: Array[Dictionary] = []
+var model_index := -1
 
 func _ready() -> void:
 	_load_fleet_registry()
+	_load_model_catalog()
 	build_world()
 	build_bus()
 	build_camera()
@@ -148,6 +151,43 @@ func _load_registry_file(path: String) -> void:
 		if row is Dictionary and not str(row.get("fleet_number", "")).is_empty():
 			fleet_records.append(row)
 
+func _load_model_catalog() -> void:
+	var path := "res://data/baku_bus_model_catalog.json"
+	if not FileAccess.file_exists(path):
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (parsed is Dictionary):
+		return
+	var rows = parsed.get("models", [])
+	if not (rows is Array):
+		return
+	for row in rows:
+		if row is Dictionary and not str(row.get("name", "")).is_empty():
+			model_records.append(row)
+
+func cycle_model_catalog() -> void:
+	if model_records.is_empty():
+		fleet_label.text = "MODEL CATALOG UNAVAILABLE"
+		return
+	model_index = (model_index + 1) % model_records.size()
+	_update_model_label()
+
+func _update_model_label() -> void:
+	if not is_instance_valid(fleet_label) or model_records.is_empty():
+		return
+	if model_index < 0:
+		model_index = 0
+	var record: Dictionary = model_records[model_index]
+	var length_value = record.get("length_m", null)
+	var length_text := "unknown" if length_value == null else "%s m" % str(length_value)
+	var fuel := str(record.get("fuel", "unknown"))
+	var status := str(record.get("status", "unverified"))
+	var capacity_value = record.get("capacity", null)
+	var capacity_text := "unknown" if capacity_value == null else str(capacity_value)
+	var operators = record.get("operator_context", [])
+	var operator_text := ", ".join(operators) if operators is Array else str(operators)
+	fleet_label.text = "%s\nLength: %s | Fuel: %s\nCapacity: %s | Status: %s\n%s" % [str(record.get("name", "Unknown")), length_text, fuel, capacity_text, status, operator_text]
+
 func cycle_fleet_record() -> void:
 	if fleet_records.is_empty():
 		fleet_label.text = "NO VERIFIED FLEET RECORDS"
@@ -221,6 +261,7 @@ func build_ui() -> void:
 	add_button(root, "DOORS", Vector2(-150, 80), Vector2(132, 52), toggle_doors)
 	add_button(root, "ROUTE", Vector2(-150, 142), Vector2(132, 52), change_route)
 	add_button(root, "FLEET", Vector2(-150, 204), Vector2(132, 52), cycle_fleet_record)
+	add_button(root, "MODELS", Vector2(-150, 266), Vector2(132, 52), cycle_model_catalog)
 	add_hold(root, "▲ ACCEL", Vector2(-170, -164), Vector2(150, 68), "accel")
 	add_hold(root, "▼ BRAKE", Vector2(-170, -86), Vector2(150, 68), "brake")
 	add_hold(root, "◀", Vector2(18, -104), Vector2(82, 68), "left")
