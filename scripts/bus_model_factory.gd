@@ -204,7 +204,7 @@ static func _profile(record: Dictionary) -> Dictionary:
 		articulated = bool(record.get("articulated"))
 	var fuel := str(record.get("fuel", "unknown")).to_lower()
 	var electric := fuel.contains("electric") or id.contains("byd")
-	var brand_color := BYD_BLUE if id.contains("byd") else Color("#d7dfe4")
+	var brand_color := Color("#138b59") if id.contains("byd") else Color("#e7e9e8")
 	if id.contains("golden_dragon"):
 		brand_color = Color("#e5e8eb")
 	if id.contains("bmc"):
