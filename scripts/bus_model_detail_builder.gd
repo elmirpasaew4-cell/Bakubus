@@ -38,7 +38,7 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 	var id := str(profile.get("id", "")).to_lower()
 	var length: float = float(profile.get("length", 12.0))
 	var half := length * 0.5
-	var width := 2.55
+	var width: float = float(profile.get("width", 2.55))
 	var electric := bool(profile.get("electric", false))
 	var dark := mat(Color("#11191e"), 0.12, 0.3)
 	var black_glass := mat(Color("#0b202a"), 0.22, 0.16)
@@ -110,7 +110,7 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 		box(root, "Mirror_Stalk", Vector3(side * 1.35, 2.78, -half + 0.72), Vector3(0.055, 0.055, 0.65), dark, Vector3(0, side * 8.0, 0))
 		box(root, "Mirror_Housing", Vector3(side * 1.47, 2.83, -half + 0.42), Vector3(0.24, 0.28, 0.16), dark)
 		box(root, "Mirror_Glass", Vector3(side * 1.48, 2.84, -half + 0.33), Vector3(0.17, 0.18, 0.025), black_glass)
-		box(root, "Side_Rub_Rail", Vector3(side * 1.294, 1.48, 0), Vector3(0.035, 0.055, length - 0.7), silver)
+		box(root, "Side_Rub_Rail", Vector3(side * (width * 0.5 + 0.019), 1.48, 0), Vector3(0.035, 0.055, length - 0.7), silver)
 
 	# Vertical glazing pillars and door-edge details make the side less like a plain box.
 	var panes := maxi(4, int(length / 1.25))
@@ -118,13 +118,13 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 		for i in range(panes):
 			var z := -half + 0.8 + float(i) * (length - 1.6) / float(maxi(1, panes - 1))
 			box(root, "Window_Pillar", Vector3(side * 1.294, 2.68, z), Vector3(0.035, 1.02, 0.055), dark)
-		box(root, "Lower_Sill_Trim", Vector3(side * 1.292, 2.10, 0), Vector3(0.035, 0.055, length - 0.7), silver)
+		box(root, "Lower_Sill_Trim", Vector3(side * (width * 0.5 + 0.017), 2.10, 0), Vector3(0.035, 0.055, length - 0.7), silver)
 
 	# Destination boards and route-number panels (runtime text is added by equipment script).
 	box(root, "Front_LED_Bezel", Vector3(0, 3.25, front_z - 0.10), Vector3(1.55, 0.25, 0.045), dark)
 	box(root, "Front_LED_Glass", Vector3(0, 3.25, front_z - 0.13), Vector3(1.40, 0.15, 0.02), mat(Color("#142a24"), 0.0, 0.2))
-	box(root, "Side_Route_Board_Bezel", Vector3(1.304, 3.12, -0.2), Vector3(0.05, 0.26, 1.15), dark)
-	box(root, "Side_Route_Board_Glass", Vector3(1.335, 3.12, -0.2), Vector3(0.018, 0.17, 0.98), mat(Color("#172c24")))
+	box(root, "Side_Route_Board_Bezel", Vector3(width * 0.5 + 0.029, 3.12, -0.2), Vector3(0.05, 0.26, 1.15), dark)
+	box(root, "Side_Route_Board_Glass", Vector3(width * 0.5 + 0.060, 3.12, -0.2), Vector3(0.018, 0.17, 0.98), mat(Color("#172c24")))
 	box(root, "Rear_Route_Board", Vector3(0, 3.02, rear_z + 0.07), Vector3(0.85, 0.20, 0.035), dark)
 
 	# Fleet-number plaques on both sides; values are supplied by the selected record.
@@ -139,7 +139,7 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 		plate.pixel_size = 0.0018
 		plate.modulate = Color("#17242b")
 		plate.outline_size = 4
-		plate.position = Vector3(side * 1.34, 1.93, -half + 2.0)
+		plate.position = Vector3(side * (width * 0.5 + 0.09), 1.93, -half + 2.0)
 		plate.rotation.y = PI * 0.5 if side > 0.0 else -PI * 0.5
 		root.add_child(plate)
 
@@ -161,7 +161,7 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 
 	# Model-specific side accent strips.
 	if id.contains("b10"):
-		box(root, "B10_Blue_Lower_Accent", Vector3(1.31, 1.22, 0), Vector3(0.035, 0.13, length - 1.0), accent)
+		box(root, "B10_Blue_Lower_Accent", Vector3(width * 0.5 + 0.035, 1.22, 0), Vector3(0.035, 0.13, length - 1.0), accent)
 	elif id.contains("b12"):
 		box(root, "B12_Blue_Lower_Accent", Vector3(1.31, 1.22, 0), Vector3(0.035, 0.17, length - 1.0), accent)
 	elif id.contains("b18"):
