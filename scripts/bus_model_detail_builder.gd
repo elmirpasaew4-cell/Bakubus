@@ -144,8 +144,21 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 		root.add_child(plate)
 
 	# Driver console, steering wheel and front seats visible through glazing.
-	box(root, "Driver_Dashboard", Vector3(-0.72, 1.78, -half + 1.15), Vector3(0.88, 0.30, 0.70), dark)
-	cylinder(root, "Steering_Wheel", Vector3(-0.88, 2.03, -half + 1.08), 0.26, 0.035, dark)
+	box(root, "Driver_Dashboard", Vector3(-0.72, 1.78, -half + 1.15), Vector3(1.02, 0.34, 0.82), dark)
+	var steering_ring_mesh := TorusMesh.new()
+	steering_ring_mesh.inner_radius = 0.215
+	steering_ring_mesh.outer_radius = 0.265
+	steering_ring_mesh.rings = 32
+	steering_ring_mesh.ring_segments = 12
+	var steering_ring := MeshInstance3D.new()
+	steering_ring.name = "Steering_Wheel"
+	steering_ring.mesh = steering_ring_mesh
+	steering_ring.material_override = silver
+	steering_ring.position = Vector3(-0.88, 2.03, -half + 1.08)
+	steering_ring.rotation.z = PI * 0.5
+	root.add_child(steering_ring)
+	cylinder(root, "Steering_Column", Vector3(-0.88, 1.90, -half + 1.24), 0.055, 0.34, dark)
+	box(root, "Instrument_Cluster", Vector3(-0.72, 2.05, -half + 0.72), Vector3(0.72, 0.18, 0.20), dark)
 	box(root, "Driver_Seat_Base", Vector3(-0.85, 1.52, -half + 1.62), Vector3(0.52, 0.22, 0.48), dark)
 	box(root, "Driver_Seat_Back", Vector3(-0.85, 1.92, -half + 1.80), Vector3(0.52, 0.62, 0.16), mat(Color("#273f50")))
 	box(root, "Fare_Validator_Pole", Vector3(0.72, 1.90, -half + 1.95), Vector3(0.07, 1.15, 0.07), silver)
