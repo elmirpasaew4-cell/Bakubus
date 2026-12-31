@@ -57,14 +57,14 @@
       "operator_context": [
         "BakuBus"
       ],
-      "status": "needs_variant_confirmation",
+      "status": "user_reported_arrival_registration_unverified",
       "fuel": "electric",
       "length_m": null,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User-requested target; exact local deployment and body configuration need corroboration."
+      "notes": "User identifies BYD B18B among Baku buses/recent arrivals. Electric articulated model family; exact local configuration and individual fleet records remain to be verified."
     },
     {
       "id": "bmc_procity_ii_12_cng",
@@ -453,7 +453,7 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "Reported as an electric bus in Baku-area fleet survey; active city deployment not confirmed."
+      "notes": "Golden Dragon model listed in the existing Baku-area fleet survey as electric. Keep as a candidate entry; exact active operator, local quantity and deployment are not confirmed."
     },
     {
       "id": "golden_dragon_xml6125cn",
@@ -468,7 +468,7 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "Reported in Baku-area fleet survey; exact powertrain and local operator need confirmation."
+      "notes": "Golden Dragon model listed in the existing Baku-area fleet survey. Exact local variant, powertrain, active operator and deployment are not confirmed."
     },
     {
       "id": "yutong_zk6116hg",
@@ -681,7 +681,9 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "Public Baku fleet listing includes K9UE. User's observed count: one vehicle; this count is not independently reconciled with the wider public registry."
+      "notes": "User identifies BYD K9UE in Baku. Public fleet listings include K9UE. Exact local door count/individual fleet register should be checked against vehicle photos and official records. User's observed count of one is unverified.",
+      "doors": null,
+      "articulated": false
     },
     {
       "id": "byd_k9ud",
@@ -696,7 +698,9 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User's observed count: ten vehicles. Public route reports confirm K9UD operation in Baku; count is a local observation, not a verified complete fleet total."
+      "notes": "User identifies BYD K9UD in Baku. Public route reports also confirm K9UD operation. Exact local door count/individual fleet register should be checked against vehicle photos and official records. User's observed count of ten is unverified.",
+      "doors": null,
+      "articulated": false
     },
     {
       "id": "byd_b10",
@@ -704,14 +708,16 @@
       "operator_context": [
         "Baku"
       ],
-      "status": "user_reported_arrival_registration_unverified",
+      "status": "user_confirmed_two_door_configuration_registration_unverified",
       "fuel": "electric",
       "length_m": null,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User reports new arrivals not yet registered; local registration and exact model suffix need confirmation."
+      "notes": "User confirms the Baku BYD B10 is a two-door electric city bus. Exact subvariant, dimensions and individual fleet records remain to be verified.",
+      "doors": 2,
+      "articulated": false
     },
     {
       "id": "byd_b10b",
@@ -726,7 +732,7 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User reports new arrivals not yet registered; local registration and exact model suffix need confirmation."
+      "notes": "Separate B10B variant reported by user among recent arrivals; do not merge with the two-door BYD B10 without model-plate/photo confirmation."
     },
     {
       "id": "byd_b12b",
@@ -741,22 +747,22 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User reports new arrivals not yet registered; local registration and exact model suffix need confirmation."
+      "notes": "BYD B12B reported by user among recent arrivals; exact Baku body configuration and individual fleet records remain to be verified."
     },
     {
       "id": "byd_b18",
-      "name": "BYD B18",
+      "name": "BYD B18 (legacy broad label; see B18B)",
       "operator_context": [
         "Baku"
       ],
-      "status": "user_reported_arrival_registration_unverified",
+      "status": "legacy_alias_needs_exact_suffix",
       "fuel": "electric",
       "length_m": null,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User reports recent arrival and not yet registered; do not assign route, fleet number or plate until verified."
+      "notes": "Earlier broad B18 label retained as an alias; user specifically identifies BYD B18B. Avoid treating B18 and B18B as two separate confirmed local models without evidence."
     },
     {
       "id": "otokar_kent_lf",
@@ -870,7 +876,8 @@
     "Models listed in regional/intercity surveys are marked separately and must not be presented as confirmed urban-route fleet.",
     "Exact dimensions, engine codes, gearbox, passenger capacity and trim require variant-matched manufacturer documentation.",
     "User-reported local sightings and counts are stored separately from independently sourced fleet facts. They must not be presented as verified official totals.",
-    "BMC body configurations corrected by user: Neocity is the small two-door bus; Procity 12 m CNG has three doors; Procity 18 m articulated has four doors. The Neocity 12 m entry was reclassified as an earlier mistaken identification."
+    "BMC body configurations corrected by user: Neocity is the small two-door bus; Procity 12 m CNG has three doors; Procity 18 m articulated has four doors. The Neocity 12 m entry was reclassified as an earlier mistaken identification.",
+    "User confirms BYD B10 in Baku is a two-door configuration. BYD K9UD, K9UE, B10, B10B, B12B and B18B are tracked as separate catalogue entries; exact suffixes and individual fleet records are not to be inferred. Golden Dragon candidates already present include XML6125CE and XML6125CN, pending confirmation of exact Baku variants."
   ],
   "fleet_observations": [
     {
