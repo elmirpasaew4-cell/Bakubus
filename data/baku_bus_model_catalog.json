@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31",
+  "title": "Baku city bus model catalogue",
+  "scope": "Research catalogue of models reported in Baku public transport. It is not a complete official live fleet register. Entries are separated by evidence status; null means the exact variant specification has not been verified.",
+  "specification_policy": "Never infer a specification from a similar model or another body generation. Populate only variant-matched manufacturer or operator data.",
+  "models": [
+    {
+      "id": "byd_k9ud_b12e01",
+      "name": "BYD K9UD / B12E01",
+      "operator_context": [
+        "BakuBus",
+        "private operators"
+      ],
+      "status": "publicly_reported_current",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "BakuBus fleet listing identifies K9UD/B12E01; AZCON confirms a 150-bus BYD electric batch in 2025, with 77- or 81-passenger batch capacities but does not map capacity to each model variant."
+    },
+    {
+      "id": "byd_b10c04",
+      "name": "BYD B10C04",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_reported_current",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported on routes 150, 172, M8 and 189 in March 2026; exact manufacturer variant specs still need confirmation."
+    },
+    {
+      "id": "byd_b12",
+      "name": "BYD B12",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "needs_variant_confirmation",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Requested model target; distinguish from B12E01 and B12D variants before creating the vehicle mesh."
+    },
+    {
+      "id": "byd_b18b",
+      "name": "BYD B18B",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "needs_variant_confirmation",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User-requested target; exact local deployment and body configuration need corroboration."
+    },
+    {
+      "id": "bmc_procity_ii_12_cng",
+      "name": "BMC Procity II 12 CNG",
+      "operator_context": [
+        "BakuBus",
+        "private operators"
+      ],
+      "status": "publicly_listed",
+      "fuel": "CNG",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Public fleet listings identify 12 m CNG generation; detailed engine and capacity depend on production year and homologation."
+    },
+    {
+      "id": "bmc_procity_i_12",
+      "name": "BMC Procity I 12",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "publicly_reported",
+      "fuel": "unknown",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Earlier Procity generation reported in Baku private-operator fleets."
+    },
+    {
+      "id": "bmc_procity_ii_18_cng",
+      "name": "BMC Procity II 18 CNG",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_reported",
+      "fuel": "CNG",
+      "length_m": 18,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Articulated 18 m version reported in Baku fleet survey; exact current deployment requires confirmation."
+    },
+    {
+      "id": "bmc_neocity_9m_cng",
+      "name": "BMC Neocity 9M CNG",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_listed",
+      "fuel": "CNG",
+      "length_m": 9,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Short-wheelbase 9 m city bus; public fleet listings identify the 9M CNG variant."
+    },
+    {
+      "id": "irisbus_crealis_neo_12m_cng",
+      "name": "Irisbus Crealis Neo 12M CNG",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_listed",
+      "fuel": "CNG",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Public BakuBus fleet listing identifies this model; exact equipment and generation must be checked against vehicle photos."
+    },
+    {
+      "id": "iveco_urbanway_12m_cng",
+      "name": "IVECO Urbanway 12M CNG",
+      "operator_context": [
+        "BakuBus",
+        "Xaliq Faiqoğlu"
+      ],
+      "status": "publicly_listed",
+      "fuel": "CNG",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Baku fleet listings identify the 12 m CNG variant."
+    },
+    {
+      "id": "iveco_eurociti",
+      "name": "IVECO Eurociti",
+      "operator_context": [
+        "Xaliq Faiqoğlu"
+      ],
+      "status": "historical_company_report",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Company history reports 25 large IVECO Eurociti buses introduced in 2006-2007; exact variant specs not stated."
+    },
+    {
+      "id": "isuzu_citibus",
+      "name": "Anadolu Isuzu Citibus",
+      "operator_context": [
+        "Xaliq Faiqoğlu",
+        "BakuBus"
+      ],
+      "status": "publicly_listed_and_historical",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Different Citibus generations appear in public records; do not merge with Citiport."
+    },
+    {
+      "id": "isuzu_citiport_12",
+      "name": "Anadolu Isuzu Citiport 12",
+      "operator_context": [
+        "Xaliq Faiqoğlu",
+        "private operators"
+      ],
+      "status": "publicly_listed",
+      "fuel": "diesel_or_variant_dependent",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Exact engine and gearbox depend on model year and market configuration."
+    },
+    {
+      "id": "isuzu_citiport_12_cng",
+      "name": "Anadolu Isuzu Citiport 12 CNG",
+      "operator_context": [
+        "Xaliq Faiqoğlu",
+        "private operators"
+      ],
+      "status": "publicly_reported",
+      "fuel": "CNG",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "CNG variant reported in Baku; verify production generation before modeling."
+    },
+    {
+      "id": "isuzu_ecobus",
+      "name": "Isuzu Ecobus",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "publicly_reported_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in a Baku fleet survey; current active status not confirmed."
+    },
+    {
+      "id": "isuzu_urban",
+      "name": "Isuzu Urban",
+      "operator_context": [
+        "Xaliq Faiqoğlu"
+      ],
+      "status": "historical_company_report",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Company history reports 50 Turkish-built Isuzu Urban buses introduced in 2007-2008."
+    },
+    {
+      "id": "daewoo_new_bs090",
+      "name": "Daewoo New BS090",
+      "operator_context": [
+        "Xaliq Faiqoğlu",
+        "BakuBus",
+        "private operators"
+      ],
+      "status": "publicly_listed_and_historical",
+      "fuel": "diesel",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Several generations and body variants exist; match front/rear and wheelbase to Baku vehicle photos."
+    },
+    {
+      "id": "daewoo_bs090_royal_midi",
+      "name": "Daewoo BS090 Royal Midi",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "publicly_reported_fleet_survey",
+      "fuel": "diesel",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported as a Baku private-operator fleet type; exact active status requires confirmation."
+    },
+    {
+      "id": "daewoo_bs090_busan",
+      "name": "Daewoo BS090 Busan",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "publicly_reported_fleet_survey",
+      "fuel": "diesel",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported as a distinct BS090 body/trim variant; confirm identity from local photos."
+    },
+    {
+      "id": "otokar_kent_c_12_cng",
+      "name": "Otokar Kent C 12 CNG",
+      "operator_context": [
+        "BakuBus",
+        "Xaliq Faiqoğlu"
+      ],
+      "status": "publicly_listed",
+      "fuel": "CNG",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Public fleet listings identify the 12 m CNG version."
+    },
+    {
+      "id": "otokar_kent_c_1875_cng",
+      "name": "Otokar Kent C 18.75 CNG",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "publicly_reported_fleet_survey",
+      "fuel": "CNG",
+      "length_m": 18.75,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Articulated variant reported in Baku fleet survey; individual local vehicles not yet matched."
+    },
+    {
+      "id": "karsan_atak",
+      "name": "Karsan Atak",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "publicly_reported_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in a Baku private-operator fleet survey; current active deployment needs confirmation."
+    },
+    {
+      "id": "neoplan_cityliner",
+      "name": "Neoplan P14 N1216HD Cityliner",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_listed",
+      "fuel": "diesel",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Coach model in BakuBus public listing; not a standard low-floor city bus."
+    },
+    {
+      "id": "setra_s317_hdh",
+      "name": "Setra S 317 HDH",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_listed_rare",
+      "fuel": "diesel",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Single unit shown in Phototrans BakuBus snapshot; coach, not regular city bus."
+    },
+    {
+      "id": "yutong_zk6116hg1",
+      "name": "Yutong ZK6116HG1",
+      "operator_context": [
+        "BakuBus"
+      ],
+      "status": "publicly_listed",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Listed as one BakuBus unit; confirm exact suffix and powertrain."
+    },
+    {
+      "id": "zhongtong_lck6105hgc_fashion",
+      "name": "Zhongtong LCK6105HGC Fashion",
+      "operator_context": [
+        "Baku private operators"
+      ],
+      "status": "publicly_reported_route_deployment",
+      "fuel": "CNG_or_variant_dependent",
+      "length_m": 10.5,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported on route 67 in February 2026; exact individual fleet IDs need verification."
+    },
+    {
+      "id": "king_long_xmq6106g",
+      "name": "King Long XMQ6106G",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "CNG",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; city-route assignment not confirmed."
+    },
+    {
+      "id": "king_long_xmq6900g",
+      "name": "King Long XMQ6900G",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "CNG",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; city-route assignment not confirmed."
+    },
+    {
+      "id": "golden_dragon_xml6125ce",
+      "name": "Golden Dragon XML6125CE",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported as an electric bus in Baku-area fleet survey; active city deployment not confirmed."
+    },
+    {
+      "id": "golden_dragon_xml6125cn",
+      "name": "Golden Dragon XML6125CN",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; exact powertrain and local operator need confirmation."
+    },
+    {
+      "id": "yutong_zk6116hg",
+      "name": "Yutong ZK6116HG",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "CNG",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; exact operator and active status need confirmation."
+    },
+    {
+      "id": "yutong_zk6890hgq",
+      "name": "Yutong ZK6890HGQ",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "CNG",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; exact operator and active status need confirmation."
+    },
+    {
+      "id": "saz_np37",
+      "name": "SAZ NP37",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku private-operator fleet survey; current active status unknown."
+    },
+    {
+      "id": "saz_np21",
+      "name": "SAZ NP21",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Rare unit reported in Baku fleet survey; verify exact vehicle."
+    },
+    {
+      "id": "saz_hc45",
+      "name": "SAZ HC45",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; route type and operator not confirmed."
+    },
+    {
+      "id": "saz_hd50",
+      "name": "SAZ HD50",
+      "operator_context": [
+        "private/intercity operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku-area fleet survey; route type and operator not confirmed."
+    },
+    {
+      "id": "gaz_a68r52_city",
+      "name": "GAZ-A68R52 City",
+      "operator_context": [
+        "private operators"
+      ],
+      "status": "reported_in_baku_region_fleet_survey",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Reported in Baku fleet survey; confirm current operation and local body variant."
+    },
+    {
+      "id": "gazelle_next",
+      "name": "GAZelle NEXT",
+      "operator_context": [
+        "Xaliq Faiqoğlu historical"
+      ],
+      "status": "historical_company_report",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Company history describes early Gazelle minibuses; this is historical, not a current standard city bus."
+    },
+    {
+      "id": "mercedes_benz_minibus",
+      "name": "Mercedes-Benz small-capacity minibus (variant unconfirmed)",
+      "operator_context": [
+        "Xaliq Faiqoğlu historical"
+      ],
+      "status": "historical_company_report",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Company history reports 50 small-capacity Mercedes-Benz minibuses in 2004-2005; exact chassis/body model not identified."
+    },
+    {
+      "id": "iveco_eurocity",
+      "name": "Iveco Eurocity",
+      "operator_context": [
+        "Xaliq Faiqoğlu historical"
+      ],
+      "status": "historical_company_report",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Historical spelling/variant from company history; verify whether it refers to EuroCiti/EuroClass before modeling."
+    }
+  ],
+  "sources": [
+    {
+      "name": "BakuBus public fleet listing",
+      "url": "https://fotobus.msk.ru/depot/25267?serv=0"
+    },
+    {
+      "name": "BakuBus public fleet listing (English)",
+      "url": "https://fotobus.msk.ru/depot/25267?dir=asc&lang=en&sort=num"
+    },
+    {
+      "name": "Xaliq Faiqoğlu public fleet listing",
+      "url": "https://fotobus.msk.ru/depot/26149"
+    },
+    {
+      "name": "Xaliq Faiqoğlu company history",
+      "url": "https://www.safa.az/en/xaliq"
+    },
+    {
+      "name": "Baku fleet survey (enthusiast compilation; use as leads, not official register)",
+      "url": "https://www.tram-bus.cz/zahranici/azerbajdzan/2"
+    },
+    {
+      "name": "AZCON announcement: 150 locally produced BYD electric buses",
+      "url": "https://azcon.gov.az/en/press-release/a-new-bus-park-belonging-to-bakubus-llc-has-been-commissioned-64"
+    },
+    {
+      "name": "Reported BYD B10C04 route rollout, 9 March 2026",
+      "url": "https://www.buscloud.org/news.php?all=1&lang=en&st=180"
+    }
+  ],
+  "caveats": [
+    "This is a working model catalogue, not proof that every listed model is currently operating.",
+    "A citywide official complete vehicle/model register is not publicly available in the sources used here.",
+    "Models listed in regional/intercity surveys are marked separately and must not be presented as confirmed urban-route fleet.",
+    "Exact dimensions, engine codes, gearbox, passenger capacity and trim require variant-matched manufacturer documentation."
+  ]
+}
