@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900mm" height="200mm" viewBox="0 0 900 200">
+<rect width="900" height="200" fill="#090b0d"/>
+<rect x="8" y="8" width="884" height="184" fill="none" stroke="#343a40" stroke-width="4"/>
+<text x="22" y="145" fill="#ffb000" font-family="Bookman,serif" font-size="112" font-weight="bold">{{ROUTE}}</text>
+<text x="255" y="82" fill="#fff" font-family="Bookman,serif" font-size="38">{{ORIGIN}}</text>
+<text x="255" y="148" fill="#fff" font-family="Bookman,serif" font-size="38">→ {{DESTINATION}}</text>
+</svg>
