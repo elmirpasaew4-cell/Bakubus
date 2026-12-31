@@ -79,17 +79,24 @@ static func _profile(record: Dictionary) -> Dictionary:
 	var articulated := id.contains("b18") or id.contains("procity_18") or id.contains("kent_c_1875")
 	var length := 12.0
 	var doors := 3
-	if id.contains("b10") or id.contains("neocity") or id.contains("bs090") or id.contains("citibus") or id.contains("zk6890"):
+	if id.contains("neocity"):
+		length = 9.0
+		doors = 2
+	elif id.contains("b10") or id.contains("bs090") or id.contains("citibus") or id.contains("zk6890"):
 		length = 10.5
 		doors = 2
-	if id.contains("b12") or id.contains("k9u") or id.contains("citiport") or id.contains("urbanway") or id.contains("procity") or id.contains("xml6125") or id.contains("kent_c_12"):
+	elif id.contains("b12") or id.contains("k9u") or id.contains("citiport") or id.contains("urbanway") or id.contains("procity") or id.contains("xml6125") or id.contains("kent_c_12"):
 		length = 12.0
 		doors = 3
 	if articulated:
 		length = 18.0
 		doors = 4
-	if id.contains("b10"):
-		doors = 2
+	if record.has("length_m") and record.get("length_m") is int or record.get("length_m") is float:
+		length = float(record.get("length_m"))
+	if record.has("doors") and record.get("doors") is int:
+		doors = int(record.get("doors"))
+	if record.has("articulated") and record.get("articulated") is bool:
+		articulated = bool(record.get("articulated"))
 	var fuel := str(record.get("fuel", "unknown")).to_lower()
 	var electric := fuel.contains("electric") or id.contains("byd")
 	var brand_color := BYD_BLUE if id.contains("byd") else Color("#d7dfe4")
@@ -194,5 +201,5 @@ static func create_bus(record: Dictionary) -> Node3D:
 	label.font_size = 32
 	label.modulate = Color("#ffffff")
 	root.add_child(label)
-	BakuBusDetailBuilder.build(root, record, p)
+	DETAIL_BUILDER.build(root, record, p)
 	return root
