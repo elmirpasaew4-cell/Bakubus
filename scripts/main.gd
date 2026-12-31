@@ -94,9 +94,13 @@ func build_world() -> void:
 	box(self, Vector3(0, -0.4, 0), Vector3(180, 0.5, 180), Color(0.24, 0.25, 0.24), true)
 	box(self, Vector3(0, -0.08, 0), Vector3(18, 0.12, 180), Color(0.09, 0.10, 0.11))
 	for z in range(-84, 90, 12):
-		box(self, Vector3(0, 0.0, z), Vector3(0.16, 0.025, 5.0), Color(0.88, 0.86, 0.77))
+		box(self, Vector3(-0.15, 0.0, z), Vector3(0.10, 0.025, 5.2), Color("#f1d88b"))
+		box(self, Vector3(0.15, 0.0, z), Vector3(0.10, 0.025, 5.2), Color("#f1d88b"))
+	for x in [-6.2, 6.2]:
+		for z in range(-84, 90, 10):
+			box(self, Vector3(x, 0.0, z), Vector3(0.10, 0.022, 4.2), Color("#e8e9e6"))
 	for x in [-8.8, 8.8]:
-		box(self, Vector3(x, 0.02, 0), Vector3(0.2, 0.04, 180), Color(0.88, 0.82, 0.58))
+		box(self, Vector3(x, 0.02, 0), Vector3(0.2, 0.04, 180), Color("#f2eee2"))
 	box(self, Vector3(-12, 0, 0), Vector3(6, 0.18, 180), Color(0.42, 0.42, 0.39), true)
 	box(self, Vector3(12, 0, 0), Vector3(6, 0.18, 180), Color(0.42, 0.42, 0.39), true)
 
