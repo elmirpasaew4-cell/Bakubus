@@ -81,6 +81,7 @@ static func _profile(record: Dictionary) -> Dictionary:
 	var width := 2.55
 	var height := 3.30
 	var wheelbase := 5.90
+	var rear_wheelbase := 5.90
 	var front_overhang := 2.70
 	var rear_overhang := 3.60
 	var doors := 3
@@ -134,6 +135,14 @@ static func _profile(record: Dictionary) -> Dictionary:
 		width = float(record.get("width_m"))
 	if record.has("height_m") and (record.get("height_m") is int or record.get("height_m") is float):
 		height = float(record.get("height_m"))
+	if record.has("wheelbase_m") and (record.get("wheelbase_m") is int or record.get("wheelbase_m") is float):
+		wheelbase = float(record.get("wheelbase_m"))
+	if record.has("rear_wheelbase_m") and (record.get("rear_wheelbase_m") is int or record.get("rear_wheelbase_m") is float):
+		rear_wheelbase = float(record.get("rear_wheelbase_m"))
+	if record.has("front_overhang_m") and (record.get("front_overhang_m") is int or record.get("front_overhang_m") is float):
+		front_overhang = float(record.get("front_overhang_m"))
+	if record.has("rear_overhang_m") and (record.get("rear_overhang_m") is int or record.get("rear_overhang_m") is float):
+		rear_overhang = float(record.get("rear_overhang_m"))
 	if record.has("doors") and record.get("doors") is int:
 		doors = int(record.get("doors"))
 	if record.has("articulated") and record.get("articulated") is bool:
@@ -145,7 +154,7 @@ static func _profile(record: Dictionary) -> Dictionary:
 		brand_color = Color("#e5e8eb")
 	if id.contains("bmc"):
 		brand_color = Color("#e7e9e8")
-	return {"id": id, "name": name, "length": length, "width": width, "height": height, "wheelbase": wheelbase, "front_overhang": front_overhang, "rear_overhang": rear_overhang, "doors": doors, "articulated": articulated, "electric": electric, "brand_color": brand_color}
+	return {"id": id, "name": name, "length": length, "width": width, "height": height, "wheelbase": wheelbase, "rear_wheelbase": rear_wheelbase, "front_overhang": front_overhang, "rear_overhang": rear_overhang, "doors": doors, "articulated": articulated, "electric": electric, "brand_color": brand_color}
 
 static func create_bus(record: Dictionary) -> Node3D:
 	var p := _profile(record)
@@ -226,7 +235,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 	if bool(p.articulated):
 		if id.contains("procity") and id.contains("18"):
 			var front_axle := -half + float(p.front_overhang)
-			axle_positions = [front_axle, front_axle + 5.85, front_axle + 11.86]
+			axle_positions = [front_axle, front_axle + float(p.wheelbase), front_axle + float(p.wheelbase) + float(p.rear_wheelbase)]
 		else:
 			axle_positions = [-float(p.wheelbase) * 0.5, 0.0, float(p.wheelbase) * 0.5]
 	else:
