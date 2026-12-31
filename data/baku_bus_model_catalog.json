@@ -613,6 +613,202 @@
       "transmission": null,
       "capacity": null,
       "notes": "Historical spelling/variant from company history; verify whether it refers to EuroCiti/EuroClass before modeling."
+    },
+    {
+      "id": "bmc_neocity_12_cng_reported",
+      "name": "BMC Neocity 12 m CNG (local sighting; variant needs verification)",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_needs_photo_or_official_confirmation",
+      "fuel": "CNG",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports seeing 12 m CNG Neocity buses in Baku. Manufacturer and published Baku delivery records found so far describe Neocity CNG as 9 m, so this 12 m identification is deliberately flagged for visual verification; it may be a Procity instead."
+    },
+    {
+      "id": "bmc_procity_18_cng_articulated",
+      "name": "BMC Procity II 18 m CNG articulated",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "publicly_documented",
+      "fuel": "CNG",
+      "length_m": 18,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "BMC and public fleet sources confirm 20 Procity 18 m CNG buses delivered to Baku. This is the 18 m articulated bus family, not Neocity.",
+      "articulated": true
+    },
+    {
+      "id": "bmc_procity_12_diesel",
+      "name": "BMC Procity 12 m diesel (variant to verify)",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_needs_photo_or_official_confirmation",
+      "fuel": "diesel",
+      "length_m": 12,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports diesel Procity vehicles in Baku; exact generation, engine and operator assignment require matching photos."
+    },
+    {
+      "id": "byd_k9ue",
+      "name": "BYD K9UE",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "publicly_documented_model_user_count_unverified",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "Public Baku fleet listing includes K9UE. User's observed count: one vehicle; this count is not independently reconciled with the wider public registry."
+    },
+    {
+      "id": "byd_k9ud",
+      "name": "BYD K9UD",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "publicly_documented_model_user_count_unverified",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User's observed count: ten vehicles. Public route reports confirm K9UD operation in Baku; count is a local observation, not a verified complete fleet total."
+    },
+    {
+      "id": "byd_b10",
+      "name": "BYD B10",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_arrival_registration_unverified",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports new arrivals not yet registered; local registration and exact model suffix need confirmation."
+    },
+    {
+      "id": "byd_b10b",
+      "name": "BYD B10B",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_arrival_registration_unverified",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports new arrivals not yet registered; local registration and exact model suffix need confirmation."
+    },
+    {
+      "id": "byd_b12b",
+      "name": "BYD B12B",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_arrival_registration_unverified",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports new arrivals not yet registered; local registration and exact model suffix need confirmation."
+    },
+    {
+      "id": "byd_b18",
+      "name": "BYD B18",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_arrival_registration_unverified",
+      "fuel": "electric",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports recent arrival and not yet registered; do not assign route, fleet number or plate until verified."
+    },
+    {
+      "id": "otokar_kent_lf",
+      "name": "Otokar Kent LF",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_baku_model_needs_variant_confirmation",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports Kent LF in Baku. Keep distinct from Otokar Kent C 12 CNG and Kent C 18.75 CNG until the exact body and powertrain are identified."
+    },
+    {
+      "id": "yutong_two_door_city",
+      "name": "Yutong city bus, 2-door configuration (model suffix unknown)",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_configuration_needs_identification",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports two-door Yutong buses in Baku. Do not invent a model suffix."
+    },
+    {
+      "id": "yutong_three_door_city",
+      "name": "Yutong city bus, 3-door configuration (model suffix unknown)",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "user_reported_configuration_needs_identification",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports three-door Yutong buses in Baku. User reports Yutong operation on M routes; route assignment needs date-specific confirmation."
+    },
+    {
+      "id": "chinese_bus_route_165_unknown",
+      "name": "Chinese 2-door bus on route 165 (manufacturer/model unknown)",
+      "operator_context": [
+        "Baku"
+      ],
+      "status": "unidentified_user_observation",
+      "fuel": "unknown",
+      "length_m": null,
+      "width_m": null,
+      "engine": null,
+      "transmission": null,
+      "capacity": null,
+      "notes": "User reports two-door Chinese buses on route 165 but cannot currently recall the name. Keep as an unidentified placeholder; do not guess manufacturer or model."
     }
   ],
   "sources": [
@@ -643,12 +839,78 @@
     {
       "name": "Reported BYD B10C04 route rollout, 9 March 2026",
       "url": "https://www.buscloud.org/news.php?all=1&lang=en&st=180"
+    },
+    {
+      "name": "BMC official Azerbaijan delivery statement",
+      "url": "https://www.bmc.com.tr/kurumsal/basin-bulteni/bakuye-170-adet-cevre-dostu-otobus-teslim-eden-bmcnin-azerbaycandaki-otobus-sayisi-735e-yukseldi",
+      "supports": "510 Procity 12 m, 20 Procity 18 m, 35+170 Neocity 9 m CNG deliveries"
+    },
+    {
+      "name": "Buscloud Baku fleet chronology, March 2026",
+      "url": "https://www.buscloud.org/news.php?all=1&lang=en&st=180",
+      "supports": "BYD K9UD and B10C04 deployment on Baku routes including M8"
+    },
+    {
+      "name": "Otokar 2021 investor presentation",
+      "url": "https://www.otokar.com.tr/getmedia/a0e787dc-f93f-4679-aa66-9183bb9ca414/ye-2021-presentation-1#page=16",
+      "supports": "48 Kent 12 m and 2 Kent articulated 18.75 m CNG buses ordered for Baku"
     }
   ],
   "caveats": [
     "This is a working model catalogue, not proof that every listed model is currently operating.",
     "A citywide official complete vehicle/model register is not publicly available in the sources used here.",
     "Models listed in regional/intercity surveys are marked separately and must not be presented as confirmed urban-route fleet.",
-    "Exact dimensions, engine codes, gearbox, passenger capacity and trim require variant-matched manufacturer documentation."
+    "Exact dimensions, engine codes, gearbox, passenger capacity and trim require variant-matched manufacturer documentation.",
+    "User-reported local sightings and counts are stored separately from independently sourced fleet facts. They must not be presented as verified official totals."
+  ],
+  "fleet_observations": [
+    {
+      "model_id": "byd_k9ue",
+      "quantity": 1,
+      "quantity_type": "user_observed_count",
+      "registration_status": "not_specified",
+      "source": "user report in conversation",
+      "confidence": "unverified"
+    },
+    {
+      "model_id": "byd_k9ud",
+      "quantity": 10,
+      "quantity_type": "user_observed_count",
+      "registration_status": "not_specified",
+      "source": "user report in conversation",
+      "confidence": "unverified"
+    },
+    {
+      "model_id": "byd_b10",
+      "quantity": null,
+      "quantity_type": "not_counted",
+      "registration_status": "reported_arrived_not_registered",
+      "source": "user report in conversation",
+      "confidence": "unverified"
+    },
+    {
+      "model_id": "byd_b10b",
+      "quantity": null,
+      "quantity_type": "not_counted",
+      "registration_status": "reported_arrived_not_registered",
+      "source": "user report in conversation",
+      "confidence": "unverified"
+    },
+    {
+      "model_id": "byd_b12b",
+      "quantity": null,
+      "quantity_type": "not_counted",
+      "registration_status": "reported_arrived_not_registered",
+      "source": "user report in conversation",
+      "confidence": "unverified"
+    },
+    {
+      "model_id": "byd_b18",
+      "quantity": null,
+      "quantity_type": "not_counted",
+      "registration_status": "reported_arrived_not_registered",
+      "source": "user report in conversation",
+      "confidence": "unverified"
+    }
   ]
 }
