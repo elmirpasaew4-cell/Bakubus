@@ -218,6 +218,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 	var length: float = p.length
 	var width: float = float(p.width)
 	var height: float = float(p.height)
+	var id: String = str(p.id).to_lower()
 	var half := length * 0.5
 	var body_mat := _material(p.brand_color, 0.10, 0.34)
 	# Keep the generated shell visible from either side while its normals are refined.
@@ -261,7 +262,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 	_box(root, "Rear_bumper", Vector3(0, 0.78, half + 0.02), Vector3(width, 0.28, 0.18), lower_mat)
 	for x in [-0.82, 0.82]:
 		_box(root, "Headlamp", Vector3(x, 1.0, -half - 0.12), Vector3(0.34, 0.18, 0.07), light_mat)
-		_box(root, "Tail_lamp", Vector3(x, 1.05, half + 0.12), Vector3(0.22, 0.42, 0.07), RED_COLOR)
+		_box(root, "Tail_lamp", Vector3(x, 1.05, half + 0.12), Vector3(0.22, 0.42, 0.07), _material(RED_COLOR))
 
 	# Window bays on both sides.
 	var window_count := maxi(3, int(length / 1.35))
@@ -315,7 +316,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 			axle_positions = [-float(p.wheelbase) * 0.5, float(p.wheelbase) * 0.5]
 	for z in axle_positions:
 		for side in [-1.0, 1.0]:
-			var x := side * (width * 0.5 + 0.05)
+			var x: float = float(side) * (width * 0.5 + 0.05)
 			_cylinder(root, "Tyre", Vector3(x, 0.72, z), 0.58, 0.28, wheel_mat)
 			_cylinder(root, "Wheel_hub", Vector3(x + side * 0.15, 0.72, z), 0.29, 0.035, rim_mat)
 			_cylinder(root, "Wheel_hub_cap", Vector3(x + side * 0.176, 0.72, z), 0.105, 0.04, lower_mat)
