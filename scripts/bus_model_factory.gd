@@ -76,7 +76,7 @@ static func _add_door_marking(parent: Node3D, side: float, z: float, bus_width: 
 static func _profile(record: Dictionary) -> Dictionary:
 	var id := str(record.get("id", "")).to_lower()
 	var name := str(record.get("name", "City bus"))
-	var articulated := id.contains("b18") or id.contains("procity_18") or id.contains("kent_c_1875")
+	var articulated := id.contains("b18") or (id.contains("procity") and id.contains("18")) or id.contains("kent_c_1875")
 	var length := 12.0
 	var doors := 3
 	if id.contains("neocity"):
