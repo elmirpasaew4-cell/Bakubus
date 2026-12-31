@@ -6,7 +6,7 @@
 - Expanded the Xaliq Faiqoğlu seed registry to 43 public-source vehicle records.
 - Added an in-game FLEET browser that reads both JSON files and displays fleet number, registration plate, model and operator.
 - Added explicit warning in the HUD: `3D MODEL: GENERIC PLACEHOLDER`. The catalog browser does not pretend that the generic mesh is the selected real bus.
-- Added a conditional second validator visual for M2. It appears when the selected route code is M2.
+- Added a conditional second validator visual for M1 and M2, positioned as a middle-door unit. AYNA confirmed the second reader rollout on M1 and M2.
 - Recorded the officially announced batch of 150 locally produced BYD electric buses delivered to BakuBus in March 2026, without inventing individual fleet numbers or plates.
 
 ## Evidence and limits
@@ -27,11 +27,15 @@ AZCON's official 5 March 2026 announcement confirms 150 locally produced BYD ele
 
 AYNA's 7 September 2026 announcement confirms a second validator on M2 express buses, allowing boarding through both front and middle doors. The in-game second validator is a functional visual approximation, not a scan or exact model of the production unit. Device serial numbers are not publicly listed in the cited announcement and are not fabricated.
 
-### Garage prefixes
+### Garages and numbering
 
-The prefixes Z=67, Koroğlu=15, and Xaliq Faiqoğlu=10 were supplied by the user and are retained as unverified mapping hints. Do not automatically assign every vehicle to a garage based only on the prefix. A registration plate prefix is not the same as a fleet number.
+Added `data/baku_garages_and_operators.json` with publicly listed facilities such as Zığ, Koroğlu, Avtovağzal, Alatava, Yasamal and Albalılıq, plus route associations from BusCloud. The Koroğlu depot's existence and capacity are also supported by a 2016 official presidential-site release. These route associations do not prove per-vehicle depot assignment.
+
+The prefixes Z=67, Koroğlu=15, and Xaliq Faiqoğlu=10 were supplied by the user and are retained as unverified fleet-number mapping hints. A route number such as 67 must not be confused with a fleet number such as 67-227, and a registration-plate prefix is not the same as either. Do not automatically assign every vehicle to a garage based only on the prefix. A registration plate prefix is not the same as a fleet number.
 
 ## Remaining work
+
+- The 3D asset manifest now includes Zhongtong LCK6105HGC Fashion, reported on route 67 in February 2026.
 
 1. Obtain official or individually corroborated fleet number/registration pairs for the missing vehicles.
 2. Verify depot assignment for every individual vehicle, including examples 67 227 and 15 200.
