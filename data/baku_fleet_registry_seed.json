@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31",
+  "title": "Baku bus fleet identity registry",
+  "scope": "Partial public-source seed. Not a complete official fleet register.",
+  "number_types": {
+    "fleet_number": "Operator-assigned onboard/fleet identifier displayed on the vehicle.",
+    "registration_plate": "Road registration plate; separate from fleet number.",
+    "validator_asset": "In-game validator model/type. Device serial numbers are not public fleet identifiers."
+  },
+  "garage_prefixes": [
+    {
+      "code": "Z",
+      "prefix": "67",
+      "status": "user_reported_unverified",
+      "note": "User reports Z garage vehicles use the 67… fleet-number series."
+    },
+    {
+      "code": "Koroglu",
+      "prefix": "15",
+      "status": "user_reported_unverified",
+      "note": "User reports Koroğlu garage vehicles use the 15… fleet-number series."
+    },
+    {
+      "code": "Xaliq_Faiqoglu",
+      "prefix": "10",
+      "status": "user_reported_unverified",
+      "note": "User reports Xaliq Faiqoğlu vehicles use the 10… fleet-number series."
+    }
+  ],
+  "vehicles": [
+    {
+      "fleet_number": "15-069",
+      "registration_plate": null,
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-120",
+      "registration_plate": null,
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-133",
+      "registration_plate": null,
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-147",
+      "registration_plate": null,
+      "model": "Irisbus Crealis Neo 12M CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-502",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-524",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-580",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-612",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-667",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-670",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-675",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "15-710",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-011",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-016",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-066",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-124",
+      "registration_plate": null,
+      "model": "BMC Procity 12LF CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-283",
+      "registration_plate": null,
+      "model": "BMC Neocity 9 CNG",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-416",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-425",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-441",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-446",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-460",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-475",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-478",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-491",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    },
+    {
+      "fleet_number": "67-500",
+      "registration_plate": null,
+      "model": "BYD eBus K9UD",
+      "operator": "BakuBus",
+      "source": "Phototrans BakuBus fleet listing",
+      "source_url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html",
+      "confidence": "public_fleet_listing"
+    }
+  ],
+  "validator_catalog": [
+    {
+      "type": "BakiKart cashless validator",
+      "serial_number": null,
+      "status": "visual_reference_only",
+      "note": "Use a faithful in-game visual reference; no verified public per-device serial inventory found. Do not invent serial numbers."
+    }
+  ],
+  "known_gaps": [
+    "This is not the complete Baku fleet or an official AYNA register.",
+    "Registration plates are deliberately blank unless individually verified.",
+    "Depot ownership/assignment for each fleet number requires independent confirmation.",
+    "The user's examples 67 227, 15 200 and the 10… Xaliq Faiqoğlu series are not yet independently verified."
+  ],
+  "sources": [
+    {
+      "name": "Phototrans BakuBus fleet listing",
+      "url": "https://phototrans.eu/24,25649,0,___BakuBus____M__hdud_M__suliyy__tli_C__miyy__ti.html"
+    },
+    {
+      "name": "AYNA bus exterior identification rules",
+      "url": "https://nk.gov.az/uploads/doc/docs/old/ac13aa7baab04ea8dde4082e3eb92cfd.pdf#page=5"
+    },
+    {
+      "name": "BakuBus garage infrastructure",
+      "url": "https://www.bakubus.az/az/garage"
+    },
+    {
+      "name": "Xaliq Faiqoğlu company profile",
+      "url": "https://safa.az/xaliq"
+    }
+  ]
+}
