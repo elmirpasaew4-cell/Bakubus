@@ -18,12 +18,17 @@ var right_touch := false
 var speed_label: Label
 var info_label: Label
 var equipment: Node3D
+var fleet_records: Array[Dictionary] = []
+var fleet_index := -1
+var fleet_label: Label
 
 func _ready() -> void:
+	_load_fleet_registry()
 	build_world()
 	build_bus()
 	build_camera()
 	build_ui()
+	_update_fleet_label()
 
 func box(parent: Node3D, pos: Vector3, size: Vector3, color: Color, solid := false) -> void:
 	var mesh := BoxMesh.new()
@@ -126,6 +131,46 @@ func build_bus() -> void:
 	bus.add_child(equipment)
 	equipment.call("set_route", str(route), "28 MAY")
 
+func _load_fleet_registry() -> void:
+	_load_registry_file("res://data/baku_fleet_registry_seed.json")
+	_load_registry_file("res://data/xaliq_faiqoglu_fleet_seed.json")
+
+func _load_registry_file(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (parsed is Dictionary):
+		return
+	var rows = parsed.get("vehicles", [])
+	if not (rows is Array):
+		return
+	for row in rows:
+		if row is Dictionary and not str(row.get("fleet_number", "")).is_empty():
+			fleet_records.append(row)
+
+func cycle_fleet_record() -> void:
+	if fleet_records.is_empty():
+		fleet_label.text = "NO VERIFIED FLEET RECORDS"
+		return
+	fleet_index = (fleet_index + 1) % fleet_records.size()
+	_update_fleet_label()
+
+func _update_fleet_label() -> void:
+	if not is_instance_valid(fleet_label):
+		return
+	if fleet_records.is_empty():
+		fleet_label.text = "FLEET DATA UNAVAILABLE"
+		return
+	if fleet_index < 0:
+		fleet_index = 0
+	var record: Dictionary = fleet_records[fleet_index]
+	var fleet_no := str(record.get("display_number", record.get("fleet_number", "—")))
+	var plate := str(record.get("registration_plate", "NOT LISTED"))
+	if plate == "null" or plate.is_empty():
+		plate = "NOT LISTED"
+	var model := str(record.get("model", "Unknown model"))
+	var operator := str(record.get("operator", "Unknown operator"))
+	fleet_label.text = "%s | %s\\n%s\\n%s\\n3D MODEL: GENERIC PLACEHOLDER" % [fleet_no, plate, model, operator]
 func build_camera() -> void:
 	cam = Camera3D.new()
 	cam.current = true
@@ -155,7 +200,7 @@ func build_ui() -> void:
 	layer.add_child(root)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(18, 18)
-	panel.custom_minimum_size = Vector2(280, 105)
+	panel.custom_minimum_size = Vector2(320, 168)
 	root.add_child(panel)
 	var vbox := VBoxContainer.new()
 	panel.add_child(vbox)
@@ -166,9 +211,15 @@ func build_ui() -> void:
 	info_label = Label.new()
 	info_label.text = "D  |  ROUTE 5 → 28 MAY"
 	vbox.add_child(info_label)
+	fleet_label = Label.new()
+	fleet_label.text = "FLEET CATALOG LOADING..."
+	fleet_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fleet_label.add_theme_font_size_override("font_size", 13)
+	vbox.add_child(fleet_label)
 	add_button(root, "CAMERA", Vector2(-150, 18), Vector2(132, 52), cycle_camera)
 	add_button(root, "DOORS", Vector2(-150, 80), Vector2(132, 52), toggle_doors)
 	add_button(root, "ROUTE", Vector2(-150, 142), Vector2(132, 52), change_route)
+	add_button(root, "FLEET", Vector2(-150, 204), Vector2(132, 52), cycle_fleet_record)
 	add_hold(root, "▲ ACCEL", Vector2(-170, -164), Vector2(150, 68), "accel")
 	add_hold(root, "▼ BRAKE", Vector2(-170, -86), Vector2(150, 68), "brake")
 	add_hold(root, "◀", Vector2(18, -104), Vector2(82, 68), "left")
