@@ -68,19 +68,21 @@
     },
     {
       "id": "bmc_procity_ii_12_cng",
-      "name": "BMC Procity II 12 CNG",
+      "name": "BMC Procity 12 m CNG (3-door)",
       "operator_context": [
         "BakuBus",
         "private operators"
       ],
-      "status": "publicly_listed",
+      "status": "user_confirmed_local_configuration_and_publicly_listed_model",
       "fuel": "CNG",
       "length_m": 12,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "Public fleet listings identify 12 m CNG generation; detailed engine and capacity depend on production year and homologation."
+      "notes": "User clarifies Baku configuration: 12 m, CNG, three doors.",
+      "doors": 3,
+      "articulated": false
     },
     {
       "id": "bmc_procity_i_12",
@@ -99,7 +101,7 @@
     },
     {
       "id": "bmc_procity_ii_18_cng",
-      "name": "BMC Procity II 18 CNG",
+      "name": "BMC Procity II 18 m CNG articulated (same family; 4-door local configuration)",
       "operator_context": [
         "BakuBus"
       ],
@@ -110,22 +112,26 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "Articulated 18 m version reported in Baku fleet survey; exact current deployment requires confirmation."
+      "notes": "Consolidated with user-confirmed four-door articulated 18 m Procity configuration; retained as legacy catalogue alias to avoid losing previous listing.",
+      "doors": 4,
+      "articulated": true
     },
     {
       "id": "bmc_neocity_9m_cng",
-      "name": "BMC Neocity 9M CNG",
+      "name": "BMC Neocity 9 m CNG (2-door)",
       "operator_context": [
         "BakuBus"
       ],
-      "status": "publicly_listed",
+      "status": "publicly_documented_model_user_confirms_local_body",
       "fuel": "CNG",
       "length_m": 9,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "Short-wheelbase 9 m city bus; public fleet listings identify the 9M CNG variant."
+      "notes": "Small two-door BMC Neocity, distinct from Procity. Exact Baku operator/unit count remains to be verified.",
+      "doors": 2,
+      "articulated": false
     },
     {
       "id": "irisbus_crealis_neo_12m_cng",
@@ -616,38 +622,40 @@
     },
     {
       "id": "bmc_neocity_12_cng_reported",
-      "name": "BMC Neocity 12 m CNG (local sighting; variant needs verification)",
+      "name": "BMC Neocity — duplicate/incorrect 12 m identification (reclassified)",
       "operator_context": [
         "Baku"
       ],
-      "status": "user_reported_needs_photo_or_official_confirmation",
+      "status": "reclassified_by_user_correction",
       "fuel": "CNG",
-      "length_m": 12,
+      "length_m": 9,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User reports seeing 12 m CNG Neocity buses in Baku. Manufacturer and published Baku delivery records found so far describe Neocity CNG as 9 m, so this 12 m identification is deliberately flagged for visual verification; it may be a Procity instead."
+      "notes": "Earlier 12 m Neocity identification was incorrect. User clarifies Neocity is the small two-door bus; 12 m three-door CNG bus is BMC Procity.",
+      "doors": 2
     },
     {
       "id": "bmc_procity_18_cng_articulated",
-      "name": "BMC Procity II 18 m CNG articulated",
+      "name": "BMC Procity 18 m CNG articulated (4-door)",
       "operator_context": [
         "Baku"
       ],
-      "status": "publicly_documented",
+      "status": "user_confirmed_local_configuration_and_publicly_documented_model",
       "fuel": "CNG",
       "length_m": 18,
       "width_m": null,
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "BMC and public fleet sources confirm 20 Procity 18 m CNG buses delivered to Baku. This is the 18 m articulated bus family, not Neocity.",
-      "articulated": true
+      "notes": "User clarifies Baku configuration: 18 m articulated, four doors.",
+      "articulated": true,
+      "doors": 4
     },
     {
       "id": "bmc_procity_12_diesel",
-      "name": "BMC Procity 12 m diesel (variant to verify)",
+      "name": "BMC Procity 12 m diesel (door count not confirmed)",
       "operator_context": [
         "Baku"
       ],
@@ -658,7 +666,7 @@
       "engine": null,
       "transmission": null,
       "capacity": null,
-      "notes": "User reports diesel Procity vehicles in Baku; exact generation, engine and operator assignment require matching photos."
+      "notes": "User reports a diesel Procity in Baku. Keep distinct from the three-door 12 m CNG Procity; exact door configuration and generation not confirmed."
     },
     {
       "id": "byd_k9ue",
@@ -861,7 +869,8 @@
     "A citywide official complete vehicle/model register is not publicly available in the sources used here.",
     "Models listed in regional/intercity surveys are marked separately and must not be presented as confirmed urban-route fleet.",
     "Exact dimensions, engine codes, gearbox, passenger capacity and trim require variant-matched manufacturer documentation.",
-    "User-reported local sightings and counts are stored separately from independently sourced fleet facts. They must not be presented as verified official totals."
+    "User-reported local sightings and counts are stored separately from independently sourced fleet facts. They must not be presented as verified official totals.",
+    "BMC body configurations corrected by user: Neocity is the small two-door bus; Procity 12 m CNG has three doors; Procity 18 m articulated has four doors. The Neocity 12 m entry was reclassified as an earlier mistaken identification."
   ],
   "fleet_observations": [
     {
