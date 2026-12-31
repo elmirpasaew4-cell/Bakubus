@@ -40,7 +40,7 @@ static func build(root: Node3D, record: Dictionary, profile: Dictionary) -> void
 	var half := length * 0.5
 	var width := 2.55
 	var electric := bool(profile.get("electric", false))
-		var dark := mat(Color("#11191e"), 0.12, 0.3)
+	var dark := mat(Color("#11191e"), 0.12, 0.3)
 	var black_glass := mat(Color("#0b202a"), 0.22, 0.16)
 	var silver := mat(Color("#aeb9bf"), 0.72, 0.24)
 	var lamp := mat(Color("#e9f4ff"), 0.05, 0.18)
