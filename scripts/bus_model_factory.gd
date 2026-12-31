@@ -1,0 +1,156 @@
+extends RefCounted
+class_name BusModelFactory
+
+const BODY_COLOR := Color("#e8ecee")
+const LOWER_COLOR := Color("#26323a")
+const GLASS_COLOR := Color("#17313d")
+const TRIM_COLOR := Color("#11191e")
+const LIGHT_COLOR := Color("#e7f2ff")
+const RED_COLOR := Color("#b51f2b")
+const BYD_BLUE := Color("#176b9d")
+
+static func _material(color: Color, metallic := 0.0, roughness := 0.55) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.metallic = metallic
+	m.roughness = roughness
+	return m
+
+static func _box(parent: Node3D, name: String, pos: Vector3, size: Vector3, mat: Material) -> MeshInstance3D:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.name = name
+	node.mesh = mesh
+	node.material_override = mat
+	node.position = pos
+	parent.add_child(node)
+	return node
+
+static func _cylinder(parent: Node3D, name: String, pos: Vector3, radius: float, depth: float, mat: Material) -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = depth
+	mesh.radial_segments = 20
+	var node := MeshInstance3D.new()
+	node.name = name
+	node.mesh = mesh
+	node.material_override = mat
+	node.position = pos
+	node.rotation.z = PI * 0.5
+	parent.add_child(node)
+
+static func _profile(record: Dictionary) -> Dictionary:
+	var id := str(record.get("id", "")).to_lower()
+	var name := str(record.get("name", "City bus"))
+	var articulated := id.contains("b18") or id.contains("procity_18") or id.contains("kent_c_1875")
+	var length := 12.0
+	var doors := 3
+	if id.contains("b10") or id.contains("neocity") or id.contains("bs090") or id.contains("citibus") or id.contains("zk6890"):
+		length = 10.5
+		doors = 2
+	if id.contains("b12") or id.contains("k9u") or id.contains("citiport") or id.contains("urbanway") or id.contains("procity") or id.contains("xml6125") or id.contains("kent_c_12"):
+		length = 12.0
+		doors = 3
+	if articulated:
+		length = 18.0
+		doors = 4
+	if id.contains("b10"):
+		doors = 2
+	var fuel := str(record.get("fuel", "unknown")).to_lower()
+	var electric := fuel.contains("electric") or id.contains("byd")
+	var brand_color := BYD_BLUE if id.contains("byd") else Color("#d7dfe4")
+	if id.contains("golden_dragon"):
+		brand_color = Color("#e5e8eb")
+	if id.contains("bmc"):
+		brand_color = Color("#e7e9e8")
+	return {"id": id, "name": name, "length": length, "doors": doors, "articulated": articulated, "electric": electric, "brand_color": brand_color}
+
+static func create_bus(record: Dictionary) -> Node3D:
+	var p := _profile(record)
+	var root := Node3D.new()
+	root.name = "Bus3D_" + str(p.id)
+	var length: float = p.length
+	var width := 2.55
+	var half := length * 0.5
+	var body_mat := _material(p.brand_color)
+	var lower_mat := _material(LOWER_COLOR)
+	var glass_mat := _material(GLASS_COLOR, 0.25, 0.22)
+	var trim_mat := _material(TRIM_COLOR)
+	var light_mat := _material(LIGHT_COLOR, 0.1, 0.2)
+	var wheel_mat := _material(Color("#101316"), 0.0, 0.9)
+	var rim_mat := _material(Color("#9aa5aa"), 0.65, 0.28)
+
+	# Main low-floor chassis and body silhouette.
+	_box(root, "Lower_chassis", Vector3(0, 0.92, 0), Vector3(width, 0.72, length - 0.35), lower_mat)
+	_box(root, "Main_body", Vector3(0, 2.12, 0), Vector3(width, 2.35, length - 0.25), body_mat)
+	_box(root, "Roof", Vector3(0, 3.34, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
+	_box(root, "Front_windscreen", Vector3(0, 2.72, -half + 0.08), Vector3(width - 0.48, 1.02, 0.055), glass_mat)
+	_box(root, "Rear_window", Vector3(0, 2.55, half - 0.08), Vector3(width - 0.62, 0.85, 0.055), glass_mat)
+	_box(root, "Front_destination_display", Vector3(0, 3.27, -half + 0.035), Vector3(1.42, 0.22, 0.045), trim_mat)
+	_box(root, "Front_bumper", Vector3(0, 0.78, -half - 0.02), Vector3(width, 0.28, 0.18), lower_mat)
+	_box(root, "Rear_bumper", Vector3(0, 0.78, half + 0.02), Vector3(width, 0.28, 0.18), lower_mat)
+	for x in [-0.82, 0.82]:
+		_box(root, "Headlamp", Vector3(x, 1.0, -half - 0.12), Vector3(0.34, 0.18, 0.07), light_mat)
+		_box(root, "Tail_lamp", Vector3(x, 1.05, half + 0.12), Vector3(0.22, 0.42, 0.07), RED_COLOR)
+
+	# Window bays on both sides.
+	var window_count := maxi(3, int(length / 1.35))
+	for side in [-1.0, 1.0]:
+		for i in range(window_count):
+			var z := -half + 1.0 + float(i) * ((length - 2.0) / float(maxi(1, window_count - 1)))
+			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.012), 2.67, z), Vector3(0.045, 0.94, 0.92), glass_mat)
+		_box(root, "Side_skirt", Vector3(side * (width * 0.5 + 0.015), 1.36, 0), Vector3(0.045, 0.28, length - 0.45), lower_mat)
+
+	# Door modules: two on short B10/Neocity types, three on 12 m, four on articulated types.
+	var door_z: Array[float] = []
+	if int(p.doors) == 2:
+		door_z = [-half + 1.55, half - 1.55]
+	elif int(p.doors) == 3:
+		door_z = [-half + 1.55, 0.0, half - 1.55]
+	else:
+		door_z = [-half + 1.45, -3.1, 3.1, half - 1.45]
+	for side in [-1.0, 1.0]:
+		for i in range(door_z.size()):
+			var z: float = door_z[i]
+			_box(root, "Door_frame_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.045), 2.08, z), Vector3(0.07, 2.05, 0.88), trim_mat)
+			_box(root, "Door_glass_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), 2.53, z), Vector3(0.035, 0.94, 0.72), glass_mat)
+			_box(root, "Door_lower_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), 1.72, z), Vector3(0.035, 0.52, 0.72), body_mat)
+
+	# Wheels, hubs and wheel arches are placed by axle position.
+	var axle_positions: Array[float] = [-half + 1.65, half - 1.65]
+	if bool(p.articulated):
+		axle_positions = [-half + 1.7, -3.7, 3.7, half - 1.7]
+	for z in axle_positions:
+		for side in [-1.0, 1.0]:
+			var x := side * (width * 0.5 + 0.05)
+			_cylinder(root, "Tyre", Vector3(x, 0.72, z), 0.58, 0.28, wheel_mat)
+			_cylinder(root, "Wheel_hub", Vector3(x + side * 0.15, 0.72, z), 0.29, 0.035, rim_mat)
+
+	# Articulated rear section and flexible bellows.
+	if bool(p.articulated):
+		var joint_mat := _material(Color("#252b30"))
+		_box(root, "Articulation_bellows", Vector3(0, 2.1, 0), Vector3(width - 0.12, 2.25, 0.8), joint_mat)
+		for z in [-0.28, -0.08, 0.12, 0.32]:
+			_box(root, "Bellows_rib", Vector3(0, 2.1, z), Vector3(width - 0.04, 2.3, 0.055), _material(Color("#454c50")))
+
+	# Interior glimpse through windows: floor, seat bases and paired seat backs.
+	_box(root, "Interior_floor", Vector3(0, 1.35, 0), Vector3(width - 0.25, 0.12, length - 0.6), _material(Color("#565d61")))
+	var seat_mat := _material(Color("#344f63"))
+	for z in range(-int(length / 2.0) + 2, int(length / 2.0) - 1, 2):
+		for x in [-0.72, 0.72]:
+			_box(root, "Seat", Vector3(x, 1.72, float(z)), Vector3(0.48, 0.72, 0.5), seat_mat)
+	# Roof equipment is a restrained placeholder until exact vehicle reference is available.
+	if not bool(p.electric) and str(record.get("fuel", "")).to_lower().contains("cng"):
+		_box(root, "CNG_roof_module", Vector3(0, 3.48, 0.15), Vector3(1.35, 0.18, length * 0.42), lower_mat)
+	else:
+		_box(root, "HVAC_roof_module", Vector3(0, 3.46, 0), Vector3(1.25, 0.18, 1.5), lower_mat)
+
+	var label := Label3D.new()
+	label.text = "3D SILHOUETTE PREVIEW\n" + str(p.name)
+	label.position = Vector3(0, 4.0, 0)
+	label.font_size = 32
+	label.modulate = Color("#ffffff")
+	root.add_child(label)
+	return root
