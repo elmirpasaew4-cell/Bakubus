@@ -190,6 +190,28 @@
         "operator livery",
         "route boards"
       ]
+    },
+    {
+      "id": "zhongtong_lck6105hgc_fashion",
+      "display_name": "Zhongtong LCK6105HGC Fashion",
+      "operator_context": "Route 67 deployment reported February 2026",
+      "priority": "high",
+      "status": "reference_required",
+      "required_views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "interior",
+        "dashboard"
+      ],
+      "required_features": [
+        "correct 10.5m body proportions",
+        "CNG roof equipment if applicable",
+        "Baku operator livery",
+        "route 67 destination displays"
+      ],
+      "notes": "16 buses were reported deployed on route 67 from 25 February 2026; this is route-level reporting, not a complete vehicle list."
     }
   ],
   "rejected_or_unverified_leads": [
@@ -210,5 +232,15 @@
     "GLB/GLTF or FBX import tested in Godot 4.4.1 mobile Compatibility renderer.",
     "Correct scale, wheel contact, collision, doors, windows, interior, destination displays and validator mounts.",
     "Performance budget tested on Samsung Galaxy S25-class Android hardware."
+  ],
+  "sources": [
+    {
+      "name": "BusCloud Baku garages and route directory",
+      "url": "https://buscloud.org/networks.php"
+    },
+    {
+      "name": "Route 67 Zhongtong LCK6105HGC Fashion deployment",
+      "url": "https://operativmm.az/en/post/bakus-route-67-to-receive-new-modern-buses/67795"
+    }
   ]
 }
