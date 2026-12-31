@@ -239,6 +239,13 @@ static func create_bus(record: Dictionary) -> Node3D:
 			var x := side * (width * 0.5 + 0.05)
 			_cylinder(root, "Tyre", Vector3(x, 0.72, z), 0.58, 0.28, wheel_mat)
 			_cylinder(root, "Wheel_hub", Vector3(x + side * 0.15, 0.72, z), 0.29, 0.035, rim_mat)
+			# Segmented wheel-arch lips follow the actual axle positions.
+			for segment in range(9):
+				var angle := PI * float(segment) / 8.0
+				var arch_y := 0.72 + 0.59 * sin(angle)
+				var arch_z := z + 0.59 * cos(angle)
+				var arch := _box(root, "Wheel_Arch_Lip", Vector3(side * (width * 0.5 + 0.025), arch_y, arch_z), Vector3(0.055, 0.095, 0.30), trim_mat)
+				arch.rotation.x = -angle + PI * 0.5
 
 	# Articulated rear section and flexible bellows.
 	if bool(p.articulated):
