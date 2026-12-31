@@ -91,7 +91,7 @@ static func _profile(record: Dictionary) -> Dictionary:
 	if articulated:
 		length = 18.0
 		doors = 4
-	if record.has("length_m") and record.get("length_m") is int or record.get("length_m") is float:
+	if record.has("length_m") and (record.get("length_m") is int or record.get("length_m") is float):
 		length = float(record.get("length_m"))
 	if record.has("doors") and record.get("doors") is int:
 		doors = int(record.get("doors"))
