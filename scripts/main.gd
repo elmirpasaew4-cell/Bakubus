@@ -17,6 +17,7 @@ var left_touch := false
 var right_touch := false
 var speed_label: Label
 var info_label: Label
+var equipment: Node3D
 
 func _ready() -> void:
 	build_world()
@@ -119,6 +120,12 @@ func build_bus() -> void:
 		warning.position.y = 4.0
 		bus_model.add_child(warning)
 
+	equipment = Node3D.new()
+	equipment.name = "BakuBusEquipment"
+	equipment.set_script(load("res://scripts/bus_equipment.gd"))
+	bus.add_child(equipment)
+	equipment.call("set_route", str(route), "28 MAY")
+
 func build_camera() -> void:
 	cam = Camera3D.new()
 	cam.current = true
@@ -204,7 +211,9 @@ func toggle_doors() -> void:
 		info_label.text = "DOORS OPEN" if doors_open else "D  |  ROUTE %s" % route
 
 func change_route() -> void:
-	route = 88 if route == 5 else 5
+	if is_instance_valid(equipment):
+		equipment.call("next_route")
+		route = str(equipment.get("route_code"))
 	info_label.text = "D  |  ROUTE %s" % route
 
 func _physics_process(delta: float) -> void:
