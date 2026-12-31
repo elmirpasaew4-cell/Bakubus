@@ -186,7 +186,7 @@ func build_world() -> void:
 func build_bus() -> void:
 	bus = CharacterBody3D.new()
 	bus.name = "PlayerBus"
-	bus.position = Vector3(-3.2, -0.29, 28)
+	bus.position = Vector3(-3.2, -0.16, 28)
 	bus.rotation.y = PI
 	add_child(bus)
 	var col := CollisionShape3D.new()
