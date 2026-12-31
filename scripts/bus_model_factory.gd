@@ -219,9 +219,9 @@ static func create_bus(record: Dictionary) -> Node3D:
 	var width: float = float(p.width)
 	var height: float = float(p.height)
 	var half := length * 0.5
-	var body_mat := _material(p.brand_color)
+	var body_mat := _material(p.brand_color, 0.10, 0.34)
 	var lower_mat := _material(LOWER_COLOR)
-	var glass_mat := _material(GLASS_COLOR, 0.25, 0.22)
+	var glass_mat := _material(GLASS_COLOR, 0.32, 0.16)
 	var trim_mat := _material(TRIM_COLOR)
 	var light_mat := _material(LIGHT_COLOR, 0.1, 0.2)
 	var wheel_mat := _material(Color("#101316"), 0.0, 0.9)
@@ -307,6 +307,17 @@ static func create_bus(record: Dictionary) -> Node3D:
 			var x := side * (width * 0.5 + 0.05)
 			_cylinder(root, "Tyre", Vector3(x, 0.72, z), 0.58, 0.28, wheel_mat)
 			_cylinder(root, "Wheel_hub", Vector3(x + side * 0.15, 0.72, z), 0.29, 0.035, rim_mat)
+			_cylinder(root, "Wheel_hub_cap", Vector3(x + side * 0.176, 0.72, z), 0.105, 0.04, lower_mat)
+			for bolt_index in range(6):
+				var bolt_angle := TAU * float(bolt_index) / 6.0
+				var bolt := MeshInstance3D.new()
+				var bolt_mesh := SphereMesh.new()
+				bolt_mesh.radius = 0.032
+				bolt_mesh.height = 0.064
+				bolt.mesh = bolt_mesh
+				bolt.material_override = rim_mat
+				bolt.position = Vector3(x + side * 0.18, 0.72 + cos(bolt_angle) * 0.205, z + sin(bolt_angle) * 0.205)
+				root.add_child(bolt)
 			# Segmented wheel-arch lips follow the actual axle positions.
 			for segment in range(9):
 				var angle := PI * float(segment) / 8.0
