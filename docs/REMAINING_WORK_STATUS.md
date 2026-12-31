@@ -3,7 +3,7 @@
 ## Completed in this pass
 
 - Expanded the BakuBus seed registry to 42 public-source vehicle records.
-- Expanded the Xaliq Faiqoğlu seed registry to 43 public-source vehicle records.
+- Expanded the Xaliq Faiqoğlu seed registry to 50 public-source vehicle records.
 - Added an in-game FLEET browser that reads both JSON files and displays fleet number, registration plate, model and operator.
 - Added explicit warning in the HUD: `3D MODEL: GENERIC PLACEHOLDER`. The catalog browser does not pretend that the generic mesh is the selected real bus.
 - Added a conditional second validator visual for M1 and M2, positioned as a middle-door unit. AYNA confirmed the second reader rollout on M1 and M2.
@@ -17,7 +17,7 @@ Fotobus' BakuBus listing currently exposes a partial set of fleet numbers, plate
 
 ### Xaliq Faiqoğlu
 
-Fotobus' Xaliq Faiqoğlu page currently reports 80 records in its listing snapshot. This repository contains only a partial seed (43 records), not the full 80. Some rows may represent historical transfers, renumbering or retired vehicles.
+Fotobus' current statistics snapshot reports 86 vehicles in the active fleet list and 88 total including historical entries. This repository contains a partial seed (50 records), not the full register. Some rows may represent historical transfers, renumbering or retired vehicles.
 
 ### New BYD buses
 
@@ -39,7 +39,7 @@ The prefixes Z=67, Koroğlu=15, and Xaliq Faiqoğlu=10 were supplied by the user
 
 1. Obtain official or individually corroborated fleet number/registration pairs for the missing vehicles.
 2. Verify depot assignment for every individual vehicle, including examples 67 227 and 15 200.
-3. Expand Xaliq Faiqoğlu from the 43-record seed toward the 80-record public listing, marking uncertain/historical entries.
+3. Expand Xaliq Faiqoğlu from the 50-record seed toward the 86 active entries in the current community-maintained statistics, marking uncertain/historical entries.
 4. Identify and license exact 3D meshes for BYD B12/B18B/B10C04, BMC Procity/Neocity, Isuzu, Daewoo and other in-service types.
 5. Replace the generic bus mesh only after each exact asset is verified for model identity, game-engine compatibility and redistribution rights.
 6. Replace validator approximation after matching official reference photos and dimensions; do not claim device serial numbers without evidence.
