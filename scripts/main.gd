@@ -23,6 +23,8 @@ var fleet_index := -1
 var fleet_label: Label
 var model_records: Array[Dictionary] = []
 var model_index := -1
+var current_bus_length := DEFAULT_BUS_LENGTH
+var camera_initialized := false
 
 func _ready() -> void:
 	_load_fleet_registry()
@@ -57,18 +59,36 @@ func box(parent: Node3D, pos: Vector3, size: Vector3, color: Color, solid := fal
 func build_world() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
-	env.sky = Sky.new()
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("#24486b")
+	sky_material.sky_horizon_color = Color("#b8cbd7")
+	sky_material.ground_bottom_color = Color("#26343b")
+	sky_material.ground_horizon_color = Color("#87979c")
+	sky_material.sun_angle_max = 18.0
+	sky.sky_material = sky_material
+	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.72, 0.78, 0.86)
-	env.ambient_light_energy = 0.8
+	env.ambient_light_color = Color("#a9bacb")
+	env.ambient_light_energy = 0.9
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.05
+	env.tonemap_white = 6.0
+	env.fog_enabled = true
+	env.fog_light_color = Color("#aebfca")
+	env.fog_density = 0.0018
+	env.glow_enabled = true
+	env.glow_intensity = 0.35
+	env.glow_strength = 0.65
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
 	sun.shadow_enabled = true
-	sun.light_energy = 1.1
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = 120.0
+	sun.light_energy = 1.25
 	add_child(sun)
 
 	box(self, Vector3(0, -0.4, 0), Vector3(180, 0.5, 180), Color(0.24, 0.25, 0.24), true)
@@ -239,24 +259,38 @@ func _update_fleet_label() -> void:
 	fleet_label.text = "%s | %s\n%s\n%s\n3D MODEL: SELECTED PREVIEW" % [fleet_no, plate, model, operator]
 func build_camera() -> void:
 	cam = Camera3D.new()
+	cam.name = "GameplayCamera"
 	cam.current = true
-	cam.fov = 72
+	cam.projection = Camera3D.PROJECTION_PERSPECTIVE
+	cam.fov = 68.0
+	cam.near = 0.08
+	cam.far = 450.0
 	add_child(cam)
+	camera_initialized = false
 	update_camera(1.0)
 
 func update_camera(delta: float) -> void:
+	if not is_instance_valid(bus) or not is_instance_valid(cam):
+		return
 	var desired: Vector3
+	var target := bus.global_position + Vector3(0, 1.75, 0)
 	if camera_mode == 0:
-		desired = bus.global_transform * Vector3(0, 5.5, 11.5)
-		cam.fov = 72
+		var follow_distance := maxf(10.5, current_bus_length * 0.92)
+		var follow_height := clampf(current_bus_length * 0.34, 4.6, 7.0)
+		desired = bus.global_transform * Vector3(0, follow_height, follow_distance)
+		cam.fov = 68.0
 	elif camera_mode == 1:
-		desired = bus.global_transform * Vector3(0, 2.5, -3.8)
-		cam.fov = 82
+		desired = bus.global_transform * Vector3(0, 2.45, -maxf(5.0, current_bus_length * 0.28))
+		cam.fov = 76.0
 	else:
-		desired = bus.global_transform * Vector3(8.5, 4.0, 2.0)
-		cam.fov = 70
-	cam.global_position = cam.global_position.lerp(desired, 1.0 - exp(-5.0 * delta))
-	cam.look_at(bus.global_position + Vector3(0, 1.8, 0), Vector3.UP)
+		desired = bus.global_transform * Vector3(maxf(8.5, current_bus_length * 0.48), 4.2, current_bus_length * 0.12)
+		cam.fov = 68.0
+	if not camera_initialized:
+		cam.global_position = desired
+		camera_initialized = true
+	else:
+		cam.global_position = cam.global_position.lerp(desired, 1.0 - exp(-7.0 * maxf(delta, 0.016)))
+	cam.look_at(target, Vector3.UP)
 
 func build_ui() -> void:
 	var layer := CanvasLayer.new()
