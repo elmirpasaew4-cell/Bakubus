@@ -1,6 +1,8 @@
 extends RefCounted
 class_name BusModelFactory
 
+const DETAIL_BUILDER := preload("res://scripts/bus_model_detail_builder.gd")
+
 const BODY_COLOR := Color("#e8ecee")
 const LOWER_COLOR := Color("#26323a")
 const GLASS_COLOR := Color("#17313d")
@@ -192,4 +194,5 @@ static func create_bus(record: Dictionary) -> Node3D:
 	label.font_size = 32
 	label.modulate = Color("#ffffff")
 	root.add_child(label)
+	BakuBusDetailBuilder.build(root, record, p)
 	return root
