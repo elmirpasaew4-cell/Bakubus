@@ -6,6 +6,8 @@ var route_code := "5"
 var destination := "28 MAY"
 var route_codes: Array[String] = []
 var validator_label: Label3D
+var second_validator: Node3D
+var second_validator_label: Label3D
 var validator_screen: MeshInstance3D
 var validator_material: StandardMaterial3D
 var status_timer := 0.0
@@ -35,6 +37,7 @@ func set_route(code: String, target: String = "") -> void:
 	if not target.is_empty():
 		destination = target.to_upper()
 	_update_sign_text()
+	_sync_second_validator()
 
 func next_route() -> void:
 	if route_codes.is_empty():
@@ -119,6 +122,47 @@ func _build_validator() -> void:
 	validator_label.position = Vector3(0.72, 1.52, -0.724)
 	validator_label.no_depth_test = true
 	add_child(validator_label)
+	_build_second_validator()
+	_sync_second_validator()
+
+func _build_second_validator() -> void:
+	second_validator = Node3D.new()
+	second_validator.name = "Validator_M2_SecondUnit"
+	second_validator.position = Vector3(-0.72, 1.45, -0.8)
+	add_child(second_validator)
+	var housing := MeshInstance3D.new()
+	var body := BoxMesh.new()
+	body.size = Vector3(0.20, 0.34, 0.12)
+	var shell := StandardMaterial3D.new()
+	shell.albedo_color = Color(0.035, 0.045, 0.052)
+	shell.roughness = 0.38
+	housing.mesh = body
+	housing.material_override = shell
+	second_validator.add_child(housing)
+	var screen := MeshInstance3D.new()
+	var screen_mesh := BoxMesh.new()
+	screen_mesh.size = Vector3(0.15, 0.10, 0.012)
+	var screen_mat := StandardMaterial3D.new()
+	screen_mat.albedo_color = Color(0.08, 0.20, 0.13)
+	screen_mat.emission_enabled = true
+	screen_mat.emission = Color(0.03, 0.32, 0.12)
+	screen_mat.emission_energy_multiplier = 0.6
+	screen.mesh = screen_mesh
+	screen.material_override = screen_mat
+	screen.position = Vector3(0, 0.07, 0.067)
+	second_validator.add_child(screen)
+	second_validator_label = Label3D.new()
+	second_validator_label.text = "READY"
+	second_validator_label.font_size = 32
+	second_validator_label.pixel_size = 0.0013
+	second_validator_label.modulate = Color(0.50, 1.0, 0.68)
+	second_validator_label.position = Vector3(0, 0.07, 0.076)
+	second_validator_label.no_depth_test = true
+	second_validator.add_child(second_validator_label)
+
+func _sync_second_validator() -> void:
+	if is_instance_valid(second_validator):
+		second_validator.visible = route_code == "M2"
 
 func _set_validator_state(message: String, color: Color) -> void:
 	if validator_label == null:
@@ -126,3 +170,5 @@ func _set_validator_state(message: String, color: Color) -> void:
 	validator_label.text = message
 	validator_material.albedo_color = color
 	validator_material.emission = color * 1.4
+	if is_instance_valid(second_validator_label) and route_code == "M2":
+		second_validator_label.text = message
