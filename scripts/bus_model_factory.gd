@@ -84,8 +84,14 @@ static func create_bus(record: Dictionary) -> Node3D:
 
 	# Main low-floor chassis and body silhouette.
 	_box(root, "Lower_chassis", Vector3(0, 0.92, 0), Vector3(width, 0.72, length - 0.35), lower_mat)
-	_box(root, "Main_body", Vector3(0, 2.12, 0), Vector3(width, 2.35, length - 0.25), body_mat)
-	_box(root, "Roof", Vector3(0, 3.34, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
+	if bool(p.articulated):
+		_box(root, "Front_body_section", Vector3(0, 2.12, -length * 0.255), Vector3(width, 2.35, length * 0.47), body_mat)
+		_box(root, "Rear_body_section", Vector3(0, 2.12, length * 0.255), Vector3(width, 2.35, length * 0.47), body_mat)
+		_box(root, "Front_roof_section", Vector3(0, 3.34, -length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
+		_box(root, "Rear_roof_section", Vector3(0, 3.34, length * 0.255), Vector3(width - 0.08, 0.12, length * 0.47), body_mat)
+	else:
+		_box(root, "Main_body", Vector3(0, 2.12, 0), Vector3(width, 2.35, length - 0.25), body_mat)
+		_box(root, "Roof", Vector3(0, 3.34, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
 	_box(root, "Front_windscreen", Vector3(0, 2.72, -half + 0.08), Vector3(width - 0.48, 1.02, 0.055), glass_mat)
 	_box(root, "Rear_window", Vector3(0, 2.55, half - 0.08), Vector3(width - 0.62, 0.85, 0.055), glass_mat)
 	_box(root, "Front_destination_display", Vector3(0, 3.27, -half + 0.035), Vector3(1.42, 0.22, 0.045), trim_mat)
@@ -100,6 +106,8 @@ static func create_bus(record: Dictionary) -> Node3D:
 	for side in [-1.0, 1.0]:
 		for i in range(window_count):
 			var z := -half + 1.0 + float(i) * ((length - 2.0) / float(maxi(1, window_count - 1)))
+			if bool(p.articulated) and abs(z) < 0.65:
+				continue
 			_box(root, "Side_window_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.012), 2.67, z), Vector3(0.045, 0.94, 0.92), glass_mat)
 		_box(root, "Side_skirt", Vector3(side * (width * 0.5 + 0.015), 1.36, 0), Vector3(0.045, 0.28, length - 0.45), lower_mat)
 
@@ -111,7 +119,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 		door_z = [-half + 1.55, 0.0, half - 1.55]
 	else:
 		door_z = [-half + 1.45, -3.1, 3.1, half - 1.45]
-	for side in [-1.0, 1.0]:
+	for side in [1.0]:
 		for i in range(door_z.size()):
 			var z: float = door_z[i]
 			_box(root, "Door_frame_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.045), 2.08, z), Vector3(0.07, 2.05, 0.88), trim_mat)
