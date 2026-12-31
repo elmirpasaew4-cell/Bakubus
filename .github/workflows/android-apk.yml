@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -56,6 +56,13 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: godot --headless --path . --export-debug "Android" "$RUNNER_TEMP/BakuBus-debug.apk"
+
+      - name: Publish direct APK release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ci-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "$RUNNER_TEMP/BakuBus-debug.apk" --title "BakuBus APK build ${GITHUB_RUN_NUMBER}" --notes "Automated Android debug APK build. This is a development build." --latest=false
 
       - uses: actions/upload-artifact@v4
         with:
