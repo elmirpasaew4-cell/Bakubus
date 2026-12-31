@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31",
+  "title": "Baku bus garages, production bases and route associations",
+  "caveat": "This is an operational reference assembled from public third-party system listings and official announcements. Route assignment is not proof that a particular fleet-number series belongs to a depot.",
+  "facilities": [
+    {
+      "id": "zig_bus_park",
+      "name": "Zığ avtobus parkı",
+      "operator": "Transqeyt MMC (as listed by BusCloud)",
+      "route_codes": [
+        "4",
+        "7A",
+        "10",
+        "11",
+        "20",
+        "24",
+        "32",
+        "33",
+        "35",
+        "44",
+        "49",
+        "57",
+        "57B",
+        "60",
+        "72",
+        "88A",
+        "120",
+        "120E",
+        "121E",
+        "211",
+        "E1"
+      ],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_route_assignment"
+    },
+    {
+      "id": "koroglu_bus_park",
+      "name": "Koroğlu avtobus parkı",
+      "operator": "Multiple listed operators / park",
+      "route_codes": [
+        "3",
+        "6",
+        "7A",
+        "7B",
+        "13",
+        "17",
+        "108A",
+        "125",
+        "130",
+        "149",
+        "163",
+        "205",
+        "500",
+        "503",
+        "508",
+        "M5",
+        "M6",
+        "M9"
+      ],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_route_assignment",
+      "official_context": "A BakuBus depot near Koroğlu metro was officially opened in 2016 with parking capacity for up to 300 buses.",
+      "official_source": "https://president.az/en/articles/view/19426"
+    },
+    {
+      "id": "avtovagzal_base",
+      "name": "Avtovağzal istehsalat bazası",
+      "operator": "Multiple operators",
+      "route_codes": [
+        "9",
+        "18",
+        "39",
+        "61",
+        "65",
+        "71",
+        "77",
+        "79",
+        "85",
+        "114A",
+        "119",
+        "135",
+        "199",
+        "206",
+        "567",
+        "E2",
+        "M1"
+      ],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_route_assignment"
+    },
+    {
+      "id": "alatava_base",
+      "name": "Alatava istehsalat bazası",
+      "operator": "Multiple operators",
+      "route_codes": [
+        "52",
+        "96",
+        "114B",
+        "156",
+        "162",
+        "170",
+        "592"
+      ],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_route_assignment"
+    },
+    {
+      "id": "zig_electric_park",
+      "name": "Zığ electric bus park",
+      "operator": "BakuBus",
+      "route_codes": [
+        "1",
+        "2",
+        "5",
+        "7A",
+        "14",
+        "21",
+        "30",
+        "46",
+        "62",
+        "88",
+        "C1",
+        "C2"
+      ],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_route_assignment"
+    },
+    {
+      "id": "albali_electric_park",
+      "name": "Albalılıq electric bus park",
+      "operator": "Multiple operators",
+      "route_codes": [
+        "139",
+        "140",
+        "140E",
+        "141E",
+        "147",
+        "150",
+        "172",
+        "189",
+        "217",
+        "M2",
+        "M3",
+        "M4",
+        "M8"
+      ],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_route_assignment"
+    },
+    {
+      "id": "yasamal_base",
+      "name": "Yasamal istehsalat bazası",
+      "operator": "Xaliq Faiqoğlu",
+      "active_period": "2022–2026 according to BusCloud",
+      "route_codes": [],
+      "source": "BusCloud network directory",
+      "confidence": "third_party_facility_listing"
+    }
+  ],
+  "recent_fleet_changes": [
+    {
+      "date": "2026-02-25",
+      "route_code": "67",
+      "operator": "Route operator per AYNA-cited reporting",
+      "vehicle_model": "Zhongtong LCK6105HGC Fashion",
+      "quantity": 16,
+      "status": "reported_deployed",
+      "note": "This is a route-level deployment count, not a list of fleet IDs or registration plates.",
+      "source_url": "https://operativmm.az/en/post/bakus-route-67-to-receive-new-modern-buses/67795"
+    }
+  ],
+  "user_reported_numbering_hints": [
+    {
+      "garage_hint": "Z / Zığ",
+      "prefix": "67",
+      "status": "unverified_fleet_number_prefix"
+    },
+    {
+      "garage_hint": "Koroğlu",
+      "prefix": "15",
+      "status": "unverified_fleet_number_prefix"
+    },
+    {
+      "garage_hint": "Xaliq Faiqoğlu",
+      "prefix": "10",
+      "status": "unverified_fleet_number_prefix"
+    }
+  ],
+  "sources": [
+    {
+      "name": "BusCloud Baku network and facilities directory",
+      "url": "https://buscloud.org/networks.php"
+    },
+    {
+      "name": "President of Azerbaijan: opening of BakuBus second depot near Koroğlu",
+      "url": "https://president.az/en/articles/view/19426"
+    },
+    {
+      "name": "Route 67 deployment of 16 Zhongtong buses",
+      "url": "https://operativmm.az/en/post/bakus-route-67-to-receive-new-modern-buses/67795"
+    }
+  ]
+}
