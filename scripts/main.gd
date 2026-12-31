@@ -1,8 +1,8 @@
 extends Node3D
 
-const BUS_SCENE := "res://assets/generic_city_bus.glb"
-const BUS_LENGTH := 12.135
-const BUS_WIDTH := 2.586
+const BUS_FACTORY := preload("res://scripts/bus_model_factory.gd")
+const DEFAULT_BUS_LENGTH := 12.0
+const BUS_WIDTH := 2.55
 
 var bus: CharacterBody3D
 var bus_model: Node3D
@@ -111,20 +111,21 @@ func build_bus() -> void:
 	add_child(bus)
 	var col := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(BUS_WIDTH, 3.2, BUS_LENGTH)
+	shape.size = Vector3(BUS_WIDTH, 3.2, DEFAULT_BUS_LENGTH)
+	col.name = "BusCollision"
 	col.shape = shape
 	col.position.y = 1.6
 	bus.add_child(col)
 	bus_model = Node3D.new()
-	bus_model.name = "ImportedBusModel"
+	bus_model.name = "SelectedBusModel"
 	bus.add_child(bus_model)
-	if ResourceLoader.exists(BUS_SCENE):
-		var packed = load(BUS_SCENE)
-		if packed is PackedScene:
-			bus_model.add_child(packed.instantiate())
+	if not model_records.is_empty():
+		if model_index < 0:
+			model_index = 0
+		_rebuild_bus_model(model_records[model_index])
 	else:
 		var warning := Label3D.new()
-		warning.text = "MODEL DOWNLOAD FAILED"
+		warning.text = "NO BUS MODEL DATA"
 		warning.position.y = 4.0
 		bus_model.add_child(warning)
 
@@ -172,6 +173,24 @@ func cycle_model_catalog() -> void:
 	model_index = (model_index + 1) % model_records.size()
 	_update_model_label()
 
+func _rebuild_bus_model(record: Dictionary) -> void:
+	if not is_instance_valid(bus_model):
+		return
+	for child in bus_model.get_children():
+		child.queue_free()
+	bus_model.add_child(BUS_FACTORY.create_bus(record))
+	var id := str(record.get("id", "")).to_lower()
+	var length := 12.0
+	if id.contains("b18") or id.contains("procity_18") or id.contains("kent_c_1875"):
+		length = 18.0
+	elif id.contains("neocity") or id.contains("bs090") or id.contains("citibus") or id.contains("b10") or id.contains("zk6890"):
+		length = 10.5
+	var collision := bus.get_node_or_null("BusCollision") as CollisionShape3D
+	if collision != null and collision.shape is BoxShape3D:
+		(collision.shape as BoxShape3D).size = Vector3(BUS_WIDTH, 3.2, length)
+	if is_instance_valid(cam):
+		update_camera(1.0)
+
 func _update_model_label() -> void:
 	if not is_instance_valid(fleet_label) or model_records.is_empty():
 		return
@@ -211,7 +230,7 @@ func _update_fleet_label() -> void:
 		plate = "NOT LISTED"
 	var model := str(record.get("model", "Unknown model"))
 	var operator := str(record.get("operator", "Unknown operator"))
-	fleet_label.text = "%s | %s\n%s\n%s\n3D MODEL: GENERIC PLACEHOLDER" % [fleet_no, plate, model, operator]
+	fleet_label.text = "%s | %s\n%s\n%s\n3D MODEL: SELECTED PREVIEW" % [fleet_no, plate, model, operator]
 func build_camera() -> void:
 	cam = Camera3D.new()
 	cam.current = true
