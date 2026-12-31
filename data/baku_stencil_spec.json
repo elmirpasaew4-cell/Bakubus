@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31",
+  "source": {
+    "title": "Azerbaijan Cabinet of Ministers Decision No. 73, 4 March 2019",
+    "url": "https://www.bakubus.az/uploads/articles/16898559072019-73.pdf",
+    "note": "Regulatory reference for Baku passenger buses. Verify any later amendments and operator-specific current branding before treating as current fleet livery."
+  },
+  "entry_exit": {
+    "entry": {
+      "label": "Giriş",
+      "color": "#159447",
+      "asset": "res://assets/stencils/entry_girish.svg",
+      "nominal_size_mm": [
+        200,
+        200
+      ],
+      "arrow_width_mm": 80,
+      "arrow_height_mm": 100
+    },
+    "exit": {
+      "label": "Çıxış",
+      "color": "#e1262f",
+      "asset": "res://assets/stencils/exit_cixis.svg",
+      "nominal_diameter_mm": 500,
+      "white_bar_width_mm": 200
+    }
+  },
+  "route_boards": {
+    "font_reference": "Bookman",
+    "front": {
+      "minimum_size_mm": [
+        900,
+        200
+      ],
+      "asset": "res://assets/stencils/route_front_template.svg",
+      "fields": [
+        "route_number",
+        "origin",
+        "destination"
+      ]
+    },
+    "right_side": {
+      "size_mm": [
+        900,
+        270
+      ],
+      "asset": "res://assets/stencils/route_side_template.svg",
+      "fields": [
+        "route_number",
+        "origin",
+        "destination",
+        "via_stops"
+      ]
+    },
+    "rear_and_left_side": {
+      "size_mm": [
+        350,
+        220
+      ],
+      "asset": "res://assets/stencils/route_rear_template.svg",
+      "fields": [
+        "route_number"
+      ]
+    }
+  },
+  "fleet_identification": {
+    "plate_size_mm": [
+      300,
+      130
+    ],
+    "id_height_min_mm": 130,
+    "roof_id_height_min_mm": 500,
+    "placement": [
+      "front_right",
+      "rear_right",
+      "right_front_side",
+      "below_driver_window_left",
+      "roof_near_front"
+    ]
+  },
+  "door_markings": {
+    "entry_color": "green",
+    "exit_color": "red",
+    "method": [
+      "decal",
+      "stencil"
+    ]
+  },
+  "status": "vector templates and metadata created; not yet attached to bus meshes; vehicle-specific positions must be fitted per exact body model"
+}
