@@ -10,7 +10,7 @@ var cam: Camera3D
 var camera_mode := 0
 var speed := 0.0
 var doors_open := false
-var route := 5
+var route := "5"
 var throttle_touch := false
 var brake_touch := false
 var left_touch := false
