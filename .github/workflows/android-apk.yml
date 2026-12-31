@@ -1,0 +1,62 @@
+name: Build BakuBus Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install Godot and export templates
+        run: |
+          VERSION=4.4.1
+          mkdir -p "$HOME/.local/share/godot/export_templates/$VERSION.stable"
+          wget -q "https://github.com/godotengine/godot/releases/download/$VERSION-stable/Godot_v$VERSION-stable_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip -d godot-bin
+          sudo install -m 0755 "godot-bin/Godot_v$VERSION-stable_linux.x86_64" /usr/local/bin/godot
+          wget -q "https://github.com/godotengine/godot/releases/download/$VERSION-stable/Godot_v$VERSION-stable_export_templates.tpz" -O templates.tpz
+          unzip -q templates.tpz -d templates
+          cp -r templates/templates/* "$HOME/.local/share/godot/export_templates/$VERSION.stable/"
+
+      - name: Download CC0 generic electric bus model
+        run: |
+          mkdir -p assets
+          curl --fail --location --retry 3 "https://www.innerscene.com/api/library/battery-electric-city-bus-12-m-ec35c670/download" -o assets/generic_city_bus.glb
+          test -s assets/generic_city_bus.glb
+          file assets/generic_city_bus.glb
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Create CI debug keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+
+      - name: Export Android APK
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+        run: godot --headless --path . --export-debug "Android" "$RUNNER_TEMP/BakuBus-debug.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BakuBus-Android-debug
+          path: ${{ runner.temp }}/BakuBus-debug.apk
+          if-no-files-found: error
+          retention-days: 14
