@@ -181,10 +181,15 @@ func _rebuild_bus_model(record: Dictionary) -> void:
 	bus_model.add_child(BUS_FACTORY.create_bus(record))
 	var id := str(record.get("id", "")).to_lower()
 	var length := 12.0
-	if id.contains("b18") or id.contains("procity_18") or id.contains("kent_c_1875"):
+	if id.contains("b18") or (id.contains("procity") and id.contains("18")) or id.contains("kent_c_1875"):
 		length = 18.0
-	elif id.contains("neocity") or id.contains("bs090") or id.contains("citibus") or id.contains("b10") or id.contains("zk6890"):
+	elif id.contains("neocity"):
+		length = 9.0
+	elif id.contains("bs090") or id.contains("citibus") or id.contains("b10") or id.contains("zk6890"):
 		length = 10.5
+	var recorded_length = record.get("length_m", null)
+	if recorded_length is int or recorded_length is float:
+		length = float(recorded_length)
 	var collision := bus.get_node_or_null("BusCollision") as CollisionShape3D
 	if collision != null and collision.shape is BoxShape3D:
 		(collision.shape as BoxShape3D).size = Vector3(BUS_WIDTH, 3.2, length)
