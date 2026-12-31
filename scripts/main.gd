@@ -117,6 +117,62 @@ func build_world() -> void:
 					var wy := float(row) * 2.5
 					box(self, Vector3(wx, wy, z + d * 0.501), Vector3(w * 0.34, 1.15, 0.035), Color(0.15, 0.25, 0.31))
 					box(self, Vector3(wx, wy, z - d * 0.501), Vector3(w * 0.34, 1.15, 0.035), Color(0.15, 0.25, 0.31))
+
+	# Raised sidewalks, curb stones and street furniture.
+	for side in [-1.0, 1.0]:
+		box(self, Vector3(side * 11.4, -0.02, 0), Vector3(5.0, 0.28, 180), Color("#777b7c"), true)
+		box(self, Vector3(side * 8.95, 0.08, 0), Vector3(0.34, 0.42, 180), Color("#c4c2b9"), true)
+		for tile_z in range(-84, 90, 6):
+			box(self, Vector3(side * 11.4, 0.125, tile_z), Vector3(4.9, 0.018, 0.055), Color("#929493"))
+		for lamp_z in range(-72, 84, 28):
+			var pole := MeshInstance3D.new()
+			var pole_mesh := CylinderMesh.new()
+			pole_mesh.top_radius = 0.055
+			pole_mesh.bottom_radius = 0.09
+			pole_mesh.height = 6.2
+			pole.mesh = pole_mesh
+			var pole_mat := StandardMaterial3D.new()
+			pole_mat.albedo_color = Color("#30383d")
+			pole.material_override = pole_mat
+			pole.position = Vector3(side * 9.8, 3.1, lamp_z)
+			add_child(pole)
+			box(self, Vector3(side * 9.35, 6.12, lamp_z), Vector3(0.95, 0.09, 0.12), Color("#30383d"))
+			var lamp_node := MeshInstance3D.new()
+			var lamp_mesh := SphereMesh.new()
+			lamp_mesh.radius = 0.13
+			lamp_mesh.height = 0.26
+			lamp_node.mesh = lamp_mesh
+			var lamp_mat := StandardMaterial3D.new()
+			lamp_mat.albedo_color = Color("#fff1c8")
+			lamp_mat.emission_enabled = true
+			lamp_mat.emission = Color("#ffdca0")
+			lamp_mat.emission_energy_multiplier = 0.7
+			lamp_node.material_override = lamp_mat
+			lamp_node.position = Vector3(side * 8.9, 6.05, lamp_z)
+			add_child(lamp_node)
+		for tree_z in range(-62, 78, 35):
+			var trunk := MeshInstance3D.new()
+			var trunk_mesh := CylinderMesh.new()
+			trunk_mesh.top_radius = 0.16
+			trunk_mesh.bottom_radius = 0.22
+			trunk_mesh.height = 2.0
+			trunk.mesh = trunk_mesh
+			var trunk_mat := StandardMaterial3D.new()
+			trunk_mat.albedo_color = Color("#594a3b")
+			trunk.material_override = trunk_mat
+			trunk.position = Vector3(side * 13.2, 1.0, tree_z)
+			add_child(trunk)
+			var crown := MeshInstance3D.new()
+			var crown_mesh := SphereMesh.new()
+			crown_mesh.radius = 1.55
+			crown_mesh.height = 3.1
+			crown.mesh = crown_mesh
+			var leaf_mat := StandardMaterial3D.new()
+			leaf_mat.albedo_color = Color("#456d50")
+			leaf_mat.roughness = 0.95
+			crown.material_override = leaf_mat
+			crown.position = Vector3(side * 13.2, 3.0, tree_z)
+			add_child(crown)
 	# Stop platform and shelter.
 	box(self, Vector3(-12.4, 0.18, -22), Vector3(5.2, 0.35, 7), Color(0.30, 0.31, 0.31), true)
 	box(self, Vector3(-12.4, 2.35, -22), Vector3(5.1, 0.12, 6.4), Color(0.12, 0.18, 0.22))
