@@ -165,8 +165,9 @@ func _update_fleet_label() -> void:
 		fleet_index = 0
 	var record: Dictionary = fleet_records[fleet_index]
 	var fleet_no := str(record.get("display_number", record.get("fleet_number", "—")))
-	var plate := str(record.get("registration_plate", "NOT LISTED"))
-	if plate == "null" or plate.is_empty():
+	var raw_plate = record.get("registration_plate", null)
+	var plate := "NOT LISTED" if raw_plate == null else str(raw_plate)
+	if plate.is_empty():
 		plate = "NOT LISTED"
 	var model := str(record.get("model", "Unknown model"))
 	var operator := str(record.get("operator", "Unknown operator"))
