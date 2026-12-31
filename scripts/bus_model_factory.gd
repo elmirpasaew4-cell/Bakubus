@@ -244,6 +244,15 @@ static func create_bus(record: Dictionary) -> Node3D:
 	else:
 		_body_shell(root, "Main_body", 0.0, length - 0.25, width, body_bottom, body_top, body_mat)
 		_box(root, "Roof", Vector3(0, roof_y, 0), Vector3(width - 0.08, 0.12, length - 0.3), body_mat)
+
+	# Guaranteed visible fallback body: a standard BoxMesh sits just inside the
+	# contoured shell. If the procedural SurfaceTool mesh fails on a mobile GPU,
+	# this opaque unshaded body still renders instead of leaving only labels.
+	var fallback_mat := _material(p.brand_color, 0.0, 0.78)
+	fallback_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fallback_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_box(root, "Visible_Body_Fallback", Vector3(0, body_center, 0), Vector3(width - 0.22, body_height - 0.16, length - 0.70), fallback_mat)
+
 	var front_windscreen := _box(root, "Front_windscreen", Vector3(0, body_center + 0.60, -half + 0.08), Vector3(width - 0.48, minf(1.02, body_height * 0.46), 0.055), glass_mat)
 	front_windscreen.rotation.x = deg_to_rad(11.0)
 	_box(root, "Rear_window", Vector3(0, body_center + 0.43, half - 0.08), Vector3(width - 0.62, minf(0.85, body_height * 0.38), 0.055), glass_mat)
