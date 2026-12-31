@@ -41,6 +41,36 @@ static func _cylinder(parent: Node3D, name: String, pos: Vector3, radius: float,
 	node.rotation.z = PI * 0.5
 	parent.add_child(node)
 
+static func _add_door_marking(parent: Node3D, side: float, z: float, bus_width: float, is_entry: bool) -> void:
+	var texture_path := "res://assets/stencils/entry_girish.svg" if is_entry else "res://assets/stencils/exit_cixis.svg"
+	var texture := load(texture_path) as Texture2D
+	if texture == null:
+		return
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = texture
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.28, 0.28) if is_entry else Vector2(0.46, 0.46)
+	var decal := MeshInstance3D.new()
+	decal.name = "DoorStencil_Entry" if is_entry else "DoorStencil_Exit"
+	decal.mesh = quad
+	decal.material_override = material
+	decal.position = Vector3(side * (bus_width * 0.5 + 0.115), 2.78, z)
+	decal.rotation.y = PI * 0.5 if side > 0.0 else -PI * 0.5
+	parent.add_child(decal)
+	var caption := Label3D.new()
+	caption.name = "DoorStencilCaption"
+	caption.text = "Giriş" if is_entry else "Çıxış"
+	caption.font_size = 22
+	caption.pixel_size = 0.0015
+	caption.modulate = Color("#159447") if is_entry else Color("#e1262f")
+	caption.outline_size = 4
+	caption.position = Vector3(side * (bus_width * 0.5 + 0.12), 2.48, z)
+	caption.rotation.y = PI * 0.5 if side > 0.0 else -PI * 0.5
+	parent.add_child(caption)
+
 static func _profile(record: Dictionary) -> Dictionary:
 	var id := str(record.get("id", "")).to_lower()
 	var name := str(record.get("name", "City bus"))
@@ -125,6 +155,7 @@ static func create_bus(record: Dictionary) -> Node3D:
 			_box(root, "Door_frame_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.045), 2.08, z), Vector3(0.07, 2.05, 0.88), trim_mat)
 			_box(root, "Door_glass_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), 2.53, z), Vector3(0.035, 0.94, 0.72), glass_mat)
 			_box(root, "Door_lower_%s_%s" % [str(side), str(i)], Vector3(side * (width * 0.5 + 0.085), 1.72, z), Vector3(0.035, 0.52, 0.72), body_mat)
+			_add_door_marking(root, side, z, width, i == 0)
 
 	# Wheels, hubs and wheel arches are placed by axle position.
 	var axle_positions: Array[float] = [-half + 1.65, half - 1.65]
